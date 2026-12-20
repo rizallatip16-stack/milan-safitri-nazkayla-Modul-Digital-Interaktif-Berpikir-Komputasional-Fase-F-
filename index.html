@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Digital Interaktif: Berpikir Komputasional (Fase F) — Kelompok 8</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#001233',
+              900: '#001F4D',
+              800: '#0A2E66',
+              700: '#144085',
+              600: '#1E54A6',
+            },
+            ice: {
+              50: '#F7FAFF',
+              100: '#EAF1F8',
+              200: '#DCEBFF',
+              300: '#BFD9FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Kustomisasi scrollbar lembut nuansa White & Navy */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAF1F8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94B2DB;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #001F4D;
+    }
+
+    /* Latar Belakang Soft Gradient Glassmorphism — White & Navy */
+    body.glass-navy-bg {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EAF1F8 42%, #DCEBFF 78%, #FFFFFF 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* Komponen Glassmorphism Utama */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px -10px rgba(0, 31, 77, 0.08), 0 4px 12px -4px rgba(0, 31, 77, 0.04);
+    }
+
+    .glass-card-soft {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(220, 235, 255, 0.9);
+      box-shadow: 0 6px 20px -6px rgba(0, 31, 77, 0.06);
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(220, 235, 255, 0.95);
+    }
+
+    /* Animasi Transisi & Interaktivitas */
+    .tab-fade {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseNavyGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 31, 77, 0.32); }
+      50% { box-shadow: 0 0 0 8px rgba(0, 31, 77, 0); }
+    }
+    .active-step-card {
+      animation: pulseNavyGlow 1.8s infinite;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.38s ease-in-out;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: scale(0.97); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popSuccess 0.35s ease-out;
+    }
+
+    /* Animasi Dekoratif Blob Lembut */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.04); }
+    }
+    .blob-float {
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+    .blob-float-delayed {
+      animation: floatSlow 18s ease-in-out infinite reverse;
+    }
+
+    /* Transisi Halus Collapsible Sidebar Desktop */
+    #sidebarNav {
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin 0.32s ease;
+    }
+  </style>
+</head>
+<body class="glass-navy-bg text-slate-800 font-sans antialiased selection:bg-navy-900 selection:text-white relative overflow-x-hidden">
+
+  <!-- ========================================================= -->
+  <!-- DEKORASI LATAR BELAKANG ABSTRACT BLOBS & GELOMBANG LEMBUT -->
+  <!-- ========================================================= -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="blob-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-ice-200/70 blur-3xl"></div>
+    <div class="blob-float-delayed absolute top-1/4 -right-28 w-[28rem] h-[28rem] rounded-full bg-navy-900/[0.06] blur-3xl"></div>
+    <div class="blob-float absolute bottom-0 left-1/3 w-[32rem] h-80 rounded-full bg-ice-200/60 blur-3xl"></div>
+    <!-- Gelombang Lembut SVG di Latar -->
+    <svg class="absolute bottom-0 left-0 w-full opacity-40" viewBox="0 0 1440 220" fill="none">
+      <path d="M0,128L80,138.7C160,149,320,171,480,160C640,149,800,107,960,101.3C1120,96,1280,128,1360,144L1440,160L1440,220L1360,220C1280,220,1120,220,960,220C800,220,640,220,480,220C320,220,160,220,80,220L0,220Z" fill="#DCEBFF" fill-opacity="0.55"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. GERBANG MASUK PESERTA DIDIK                            -->
+  <!-- ========================================================= -->
+  <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-md">
+          BK
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-ice-200 text-navy-900 text-[11px] font-bold">
+          Informatika Fase F • Kelompok 8 PSBA
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-navy-900 leading-snug">
+          Modul Interaktif Berpikir Komputasional
+        </h1>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Masukkan identitas belajar untuk menyimpan progres level, riwayat evaluasi kesalahan jawaban, dan hasil akhir pembelajaran.
+        </p>
+      </div>
+
+      <form id="studentLoginForm" onsubmit="handleStudentLogin(event)" class="space-y-4">
+        <div>
+          <label for="loginNameInput" class="block text-xs font-bold text-navy-900 mb-1">Nama Lengkap Peserta Didik *</label>
+          <input id="loginNameInput" type="text" required placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white/90 border border-ice-300 focus:outline-none focus:ring-2 focus:ring-navy-900" />
+        </div>
+
+        <div>
+          <label for="loginClassInput" class="block text-xs font-bold text-navy-900 mb-1">Kelas / Rombel *</label>
+          <input id="loginClassInput" type="text" required placeholder="Contoh: XI RPL 1 / XII IPA 2" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white/90 border border-ice-300 focus:outline-none focus:ring-2 focus:ring-navy-900" />
+        </div>
+
+        <!-- Pilih Avatar -->
+        <div>
+          <label class="block text-xs font-bold text-navy-900 mb-1.5">Pilih Avatar Profil</label>
+          <div class="grid grid-cols-4 gap-2" id="avatarPickerGrid">
+            <button type="button" data-avatar="🧑‍💻" onclick="selectAvatar(this, '🧑‍💻')" class="avatar-opt p-2 rounded-xl border-2 border-navy-900 bg-ice-200/80 text-center transition">
+              <span class="text-xl block">🧑‍💻</span>
+            </button>
+            <button type="button" data-avatar="🚀" onclick="selectAvatar(this, '🚀')" class="avatar-opt p-2 rounded-xl border border-ice-200 bg-white/80 hover:border-navy-700 text-center transition">
+              <span class="text-xl block">🚀</span>
+            </button>
+            <button type="button" data-avatar="🧠" onclick="selectAvatar(this, '🧠')" class="avatar-opt p-2 rounded-xl border border-ice-200 bg-white/80 hover:border-navy-700 text-center transition">
+              <span class="text-xl block">🧠</span>
+            </button>
+            <button type="button" data-avatar="🦉" onclick="selectAvatar(this, '🦉')" class="avatar-opt p-2 rounded-xl border border-ice-200 bg-white/80 hover:border-navy-700 text-center transition">
+              <span class="text-xl block">🦉</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Notifikasi Sesi Tersimpan -->
+        <div id="savedSessionBanner" class="hidden p-3 rounded-xl bg-ice-100 border border-ice-300 flex items-center justify-between gap-2 text-xs text-navy-900">
+          <div class="min-w-0">
+            <p class="font-bold truncate" id="savedSessionText">Sesi belajar ditemukan!</p>
+            <p class="text-[11px] text-slate-600">Lanjutkan progres &amp; riwayat belajarmu?</p>
+          </div>
+          <button type="button" onclick="resumeSavedSession()" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold shrink-0 transition">
+            Lanjutkan
+          </button>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition">
+            Masuk &amp; Mulai Belajar →
+          </button>
+
+          <button type="button" onclick="openTeacherLoginModal()" class="w-full py-2.5 px-4 rounded-xl bg-white/90 hover:bg-ice-200/70 border border-ice-300 text-navy-900 font-bold text-xs transition flex items-center justify-center gap-1.5">
+            <span>🔐</span>
+            <span>Login Khusus Mode Guru</span>
+          </button>
+        </div>
+      </form>
+
+      <p class="text-[11px] text-center text-slate-500 pt-2 border-t border-ice-200">
+        Tim Penyusun: Milan Utsman N. • Nazkayla Balqis S. • Rizal Latip • Safitri
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MODAL AUTENTIKASI LOGIN KHUSUS MODE GURU               -->
+  <!-- ========================================================= -->
+  <div id="teacherAuthModal" class="fixed inset-0 z-50 hidden bg-navy-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-panel rounded-3xl p-6 sm:p-7 space-y-5 tab-fade border border-white">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-navy-900 text-white flex items-center justify-center text-lg font-bold shadow">
+            👩‍🏫
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-ice-200 text-navy-900">Akses Terproteksi</span>
+            <h3 class="text-lg font-extrabold text-navy-900 mt-0.5">Login Mode Guru</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeTeacherLoginModal()" aria-label="Tutup Modal" class="p-2 rounded-xl text-slate-500 hover:bg-ice-100 hover:text-navy-900 transition">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Silakan masukkan kredensial akun Guru untuk membuka seluruh kunci level, melihat kunci jawaban tantangan, dan meninjau pembahasannya.
+      </p>
+
+      <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)" class="space-y-3.5">
+        <div>
+          <label for="teacherUserInput" class="block text-xs font-bold text-navy-900 mb-1">Username atau Email Guru *</label>
+          <input id="teacherUserInput" type="text" required placeholder="guru@informatika.sch.id" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white border border-ice-300 focus:outline-none focus:ring-2 focus:ring-navy-900" />
+        </div>
+
+        <div>
+          <label for="teacherPassInput" class="block text-xs font-bold text-navy-900 mb-1">Kata Sandi (Password) *</label>
+          <input id="teacherPassInput" type="password" required placeholder="Masukkan kata sandi" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white border border-ice-300 focus:outline-none focus:ring-2 focus:ring-navy-900" />
+        </div>
+
+        <div id="teacherLoginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+
+        <!-- Panduan Kredensial Akun Guru -->
+        <div class="p-3 rounded-xl bg-ice-100/90 border border-ice-300 text-[11px] text-navy-900 space-y-0.5">
+          <p class="font-bold">Akun Demonstrasi Guru:</p>
+          <p>Username: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded">guru</code> atau <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded">guru@informatika.sch.id</code></p>
+          <p>Password: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded">guru123</code></p>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="closeTeacherLoginModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-white border border-ice-300 hover:bg-ice-100 text-slate-700 font-bold text-xs transition">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs shadow transition">
+            Masuk Mode Guru →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. WRAPPER APLIKASI UTAMA (MUNCUL SETELAH LOGIN)          -->
+  <!-- ========================================================= -->
+  <div id="appShell" class="hidden relative z-10">
+
+    <!-- Top Header Glassmorphism -->
+    <header class="sticky top-0 z-40 glass-header shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <!-- Tombol Collapsible Sidebar (Berfungsi di Mobile & Desktop) -->
+          <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" aria-label="Buka atau Tutup Navigasi" title="Buka / Tutup Sidebar Navigasi" class="p-2 rounded-xl bg-white/90 border border-ice-300 text-navy-900 hover:bg-ice-200 transition shadow-2xs shrink-0 flex items-center gap-1.5">
+            <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span id="sidebarToggleLabel" class="hidden xl:inline text-xs font-bold">Menu</span>
+          </button>
+
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 text-white flex items-center justify-center font-extrabold shadow-sm shrink-0">
+            BK
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold text-navy-900 leading-tight truncate">Modul Digital: Berpikir Komputasional</h1>
+            <p class="text-[11px] text-slate-600 hidden sm:block truncate">Informatika Fase F • Pembelajaran Interaktif &amp; Simulasi Bahasa C</p>
+          </div>
+        </div>
+
+        <!-- HUD Header: Profil, Indikator Level, Penghitung Kesalahan & Akses Mode Guru Terpisah -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Profil Peserta -->
+          <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white/85 border border-ice-300">
+            <span id="hudAvatar" class="text-base">🧑‍💻</span>
+            <div class="leading-tight">
+              <p id="hudStudentName" class="text-xs font-bold text-navy-900 max-w-[115px] truncate">Peserta</p>
+              <p id="hudStudentClass" class="text-[10px] font-medium text-slate-500">Fase F</p>
+            </div>
+          </div>
+
+          <!-- Status Level Aktif -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice-200/80 border border-ice-300 text-navy-900">
+            <span class="text-xs font-extrabold" id="hudLevelBadge">Level 1</span>
+            <span class="hidden xl:inline text-[11px] font-semibold text-navy-700" id="hudRankTitle">• Penjelajah Logika</span>
+          </div>
+
+          <!-- Penghitung Kesalahan Jawaban (Menggantikan XP) -->
+          <div id="hudMistakePill" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50/90 border border-rose-200 text-rose-800 transition" title="Total Kesalahan Jawaban Tercatat">
+            <span class="text-xs font-bold">⚠️</span>
+            <span class="text-xs font-extrabold font-mono" id="hudMistakeCount">0 Salah</span>
+          </div>
+
+          <!-- Lencana Penyelesaian Level -->
+          <div class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-800 text-xs font-bold" title="Level Selesai">
+            <span>🏅</span>
+            <span id="hudStarsText">0/5</span>
+          </div>
+
+          <!-- Tombol Mode Guru Terpisah di Header -->
+          <button id="headerTeacherBtn" type="button" onclick="handleHeaderTeacherAction()" title="Akses Mode Guru (Autentikasi)" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-navy-900 hover:bg-navy-800 text-white transition flex items-center gap-1 shadow-2xs">
+            <span>👩‍🏫</span>
+            <span class="hidden sm:inline" id="headerTeacherBtnText">Mode Guru</span>
+          </button>
+
+          <!-- Tombol Keluar -->
+          <button type="button" onclick="logoutToLogin()" title="Keluar Akun" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner Status Mode Guru (Muncul hanya saat Guru berhasil login) -->
+    <div id="teacherActiveBanner" class="hidden bg-navy-900 text-white border-b border-navy-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-500 text-navy-950 font-extrabold text-[10px]">MODE GURU AKTIF</span>
+          <span>Seluruh level terbuka dan kunci jawaban beserta pembahasan ditampilkan pada setiap tantangan bab.</span>
+        </div>
+        <button type="button" onclick="logoutTeacherMode()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] transition">
+          Logout Mode Guru
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notifikasi Interaktif -->
+    <div id="gamifyToast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-navy-700 text-xs flex items-center gap-3 tab-fade">
+      <span id="gamifyToastIcon" class="text-lg">🏅</span>
+      <p id="gamifyToastMsg" class="leading-relaxed font-medium"></p>
+    </div>
+
+    <!-- Main Layout Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- ========================================================= -->
+      <!-- SIDEBAR NAVIGASI COLLAPSIBLE (PETA LEVEL MODUL)           -->
+      <!-- ========================================================= -->
+      <aside id="sidebarNav" class="hidden lg:block w-full lg:w-72 shrink-0 overflow-hidden">
+        <div class="glass-panel rounded-3xl p-4 sticky top-20 space-y-3.5">
+          <!-- Header Sidebar + Tombol Tutup -->
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-900">Navigasi Modul</span>
+            <button type="button" onclick="toggleSidebar()" title="Sembunyikan Sidebar" class="p-1.5 rounded-lg bg-ice-100 hover:bg-ice-200 text-navy-900 text-xs font-bold transition">
+              ◀ Tutup
+            </button>
+          </div>
+
+          <!-- Kartu Profil Ringkas -->
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white/80 border border-ice-200">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="sideAvatar" class="text-xl">🧑‍💻</span>
+              <div class="min-w-0">
+                <p id="sideStudentName" class="text-xs font-extrabold text-navy-900 truncate">Peserta Didik</p>
+                <p id="sideStudentClass" class="text-[11px] text-slate-500 truncate">Kelas Fase F</p>
+              </div>
+            </div>
+            <button type="button" onclick="logoutToLogin()" class="text-[11px] font-bold text-navy-700 hover:underline shrink-0">Ganti</button>
+          </div>
+
+          <!-- Progress Bar Penyelesaian -->
+          <div class="px-1">
+            <div class="flex items-center justify-between mb-1.5">
+              <p class="text-xs font-bold text-slate-600">Progres Pembelajaran</p>
+              <span id="progressText" class="text-xs font-extrabold text-navy-900">0%</span>
+            </div>
+            <div class="w-full h-2 bg-ice-100 rounded-full overflow-hidden border border-ice-200">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-navy-900 to-navy-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Struktur Peta Level Modul (Hanya Dashboard, Level 1-5, dan Hasil Akhir) -->
+          <div class="pt-1">
+            <p class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Peta Level Modul</p>
+            <nav class="space-y-1.5" id="navMenu">
+              <button data-target="beranda" onclick="navigateTo('beranda')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between transition bg-navy-900 text-white shadow-xs">
+                <span>1. Dashboard &amp; Diagnostik</span>
+                <span class="check-badge text-xs">●</span>
+              </button>
+              <button data-target="bab1" onclick="navigateTo('bab1')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-ice-100 flex items-center justify-between transition">
+                <span>2. Level 1 — Masalah &amp; Strategi</span>
+                <span class="check-badge text-xs text-navy-900 font-bold">🔓</span>
+              </button>
+              <button data-target="bab2" onclick="navigateTo('bab2')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 flex items-center justify-between transition">
+                <span>3. Level 2 — Searching Lanjutan</span>
+                <span class="check-badge text-xs">🔒</span>
+              </button>
+              <button data-target="bab3" onclick="navigateTo('bab3')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 flex items-center justify-between transition">
+                <span>4. Level 3 — Sorting Lanjutan</span>
+                <span class="check-badge text-xs">🔒</span>
+              </button>
+              <button data-target="bab4" onclick="navigateTo('bab4')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 flex items-center justify-between transition">
+                <span>5. Level 4 — Efisiensi Algoritma</span>
+                <span class="check-badge text-xs">🔒</span>
+              </button>
+              <button data-target="bab5" onclick="navigateTo('bab5')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 flex items-center justify-between transition">
+                <span>6. Level 5 — Pseudocode &amp; C</span>
+                <span class="check-badge text-xs">🔒</span>
+              </button>
+              <div class="pt-2 mt-2 border-t border-ice-200">
+                <button data-target="asesmen" onclick="navigateTo('asesmen')" class="nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 flex items-center justify-between transition">
+                  <span>7. Hasil Akhir</span>
+                  <span class="check-badge text-xs">🔒</span>
+                </button>
+              </div>
+            </nav>
+          </div>
+
+          <!-- Ringkasan Evaluasi Kesalahan di Sidebar -->
+          <div class="p-3 rounded-2xl bg-ice-100/80 border border-ice-300 text-[11px] text-navy-900 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold">Catatan Evaluasi:</span>
+              <span id="sidebarMistakeBadge" class="font-mono font-extrabold text-rose-700">0 Salah</span>
+            </div>
+            <p class="leading-relaxed text-slate-600">Selesaikan <strong>Tantangan 5 Soal</strong> (minimal <strong>3/5 benar</strong>) di tiap level untuk membuka level berikutnya.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ========================================================= -->
+      <!-- MAIN CONTENT AREA (MELEBAR OTOMATIS SAAT SIDEBAR TUTUP)    -->
+      <!-- ========================================================= -->
+      <main id="mainContentArea" class="flex-1 min-w-0 w-full transition-all duration-300">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 0: DASHBOARD & DIAGNOSTIK                         -->
+        <!-- ========================================================= -->
+        <section id="section-beranda" class="module-section tab-fade space-y-6">
+          <!-- Hero Card Glassmorphism Navy & White -->
+          <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white rounded-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden border border-white/20">
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-ice-200/10 blur-2xl pointer-events-none"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+              <div class="lg:col-span-8">
+                <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-ice-200 mb-4">
+                  <span>Berpikir Komputasional (BK)</span>
+                  <span>•</span>
+                  <span>Fase F (Kelas XI/XII)</span>
+                  <span>•</span>
+                  <span id="heroWelcomeTag">Selamat datang, Peserta!</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-3">
+                  Algoritma Pemecahan Masalah: Kuasai 5 Level &amp; Pemrograman C
+                </h2>
+                <p class="text-sm sm:text-base text-ice-100 leading-relaxed mb-6">
+                  Uji simulasi interaktif dengan <strong>angka pilihanmu sendiri</strong>, bandingkan efisiensi algoritma secara visual, dan capai minimal <strong>3/5 jawaban benar</strong> pada tiap tantangan untuk membuka level berikutnya.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <button id="heroContinueBtn" type="button" onclick="continueLearning()" class="px-5 py-3 rounded-xl bg-white hover:bg-ice-200 text-navy-900 font-extrabold text-sm shadow-md transition">
+                    Lanjutkan ke Level 1 →
+                  </button>
+                  <a href="#diagnostikBox" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition">
+                    Asesmen Diagnostik Awal
+                  </a>
+                </div>
+              </div>
+
+              <!-- Ilustrasi SVG 4 Pilar Berpikir Komputasional (Nuansa Navy & Biru Muda) -->
+              <div class="lg:col-span-4">
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
+                  <svg viewBox="0 0 240 175" class="w-full h-auto">
+                    <text x="120" y="18" text-anchor="middle" fill="#DCEBFF" font-size="10" font-weight="bold">4 PILAR BERPIKIR KOMPUTASIONAL</text>
+
+                    <rect x="10" y="30" width="102" height="60" rx="12" fill="#001233" stroke="#93C5FD" stroke-width="1.5" />
+                    <text x="61" y="53" text-anchor="middle" font-size="14">🧩</text>
+                    <text x="61" y="69" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold">Dekomposisi</text>
+                    <text x="61" y="81" text-anchor="middle" fill="#DCEBFF" font-size="7.5">Pecah Masalah</text>
+
+                    <rect x="128" y="30" width="102" height="60" rx="12" fill="#001233" stroke="#34D399" stroke-width="1.5" />
+                    <text x="179" y="53" text-anchor="middle" font-size="14">🔍</text>
+                    <text x="179" y="69" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold">Pengenalan Pola</text>
+                    <text x="179" y="81" text-anchor="middle" fill="#A7F3D0" font-size="7.5">Cari Keteraturan</text>
+
+                    <rect x="10" y="102" width="102" height="60" rx="12" fill="#001233" stroke="#FBBF24" stroke-width="1.5" />
+                    <text x="61" y="125" text-anchor="middle" font-size="14">🎯</text>
+                    <text x="61" y="141" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold">Abstraksi</text>
+                    <text x="61" y="153" text-anchor="middle" fill="#FDE68A" font-size="7.5">Saring Informasi Inti</text>
+
+                    <rect x="128" y="102" width="102" height="60" rx="12" fill="#144085" stroke="#DCEBFF" stroke-width="1.5" />
+                    <text x="179" y="125" text-anchor="middle" font-size="14">⚙️</text>
+                    <text x="179" y="141" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold">Algoritma &amp; C</text>
+                    <text x="179" y="153" text-anchor="middle" fill="#DCEBFF" font-size="7.5">Langkah Terukur</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Aktivitas & Pencapaian Belajar Siswa (4 Kartu Statistik Glassmorphism) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5 hover:-translate-y-0.5 transition">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-lg font-bold shrink-0">
+                📍
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold text-slate-500">Posisi Belajar Saat Ini</p>
+                <p id="dashCurrentLevelText" class="text-sm font-extrabold text-navy-900 truncate">Level 1 — Masalah &amp; Strategi</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5 hover:-translate-y-0.5 transition">
+              <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg font-bold shrink-0">
+                🏅
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500">Level Selesai &amp; Lencana</p>
+                <p id="dashCompletedText" class="text-sm font-extrabold text-emerald-700">0 dari 5 Level (0%)</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5 hover:-translate-y-0.5 transition">
+              <div class="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg font-bold shrink-0">
+                ⚠️
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500">Jumlah Kesalahan Jawaban</p>
+                <p id="dashMistakeText" class="text-sm font-extrabold text-rose-700">0 Kesalahan Tercatat</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5 hover:-translate-y-0.5 transition">
+              <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center text-lg font-bold shrink-0">
+                🎖️
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold text-slate-500">Predikat Pencapaian</p>
+                <p id="dashRankText" class="text-sm font-extrabold text-navy-900 truncate">Penjelajah Logika</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peta Perjalanan Belajar (5 Level + Hasil Akhir) -->
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-navy-900">Peta Perjalanan Belajar (Level 1 – Level 5 &amp; Hasil Akhir)</h3>
+                <p class="text-sm text-slate-600">Klik kartu level yang sudah terbuka untuk mempelajari materi dan mengerjakan tantangan.</p>
+              </div>
+              <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-ice-200 text-navy-900 border border-ice-300">
+                Syarat Naik Level: ≥ 3 dari 5 Soal Benar
+              </div>
+            </div>
+            <div id="levelMapGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Identitas Penyusun Kelompok 8 -->
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-extrabold text-navy-900">Tim Penyusun Bahan Ajar — Kelompok 8</h3>
+                <p class="text-xs text-slate-500">Pengembangan Sumber dan Bahan Ajar (PSBA) • Informatika</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-ice-200 text-navy-900 border border-ice-300">
+                Materi • Ilustrasi SVG • Simulasi Custom • Evaluasi Otomatis
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-xs font-mono text-navy-700 font-bold">2604116</p>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">Milan Utsman Nururrahman</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-xs font-mono text-navy-700 font-bold">2613322</p>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">Nazkayla Balqis Syahrin</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-xs font-mono text-navy-700 font-bold">2604364</p>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">Rizal Latip</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-xs font-mono text-navy-700 font-bold">2603881</p>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">Safitri</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Asesmen Diagnostik Awal -->
+          <div id="diagnostikBox" class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold">Asesmen Diagnostik</span>
+              <h3 class="text-lg font-extrabold text-navy-900">Pemanasan Sebelum Memulai Level 1</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-5">Jawab 3 pertanyaan pemantik awal untuk menguji intuisi berpikir komputasionalmu. Setiap kesalahan jawaban akan tercatat sebagai bahan evaluasi.</p>
+
+            <div class="space-y-4" id="diagnosticContainer">
+              <div class="p-4 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-sm font-semibold text-slate-800 mb-2">1. Jika kamu diminta mencari nama satu teman di daftar absen 1.000 siswa yang sudah diurutkan sesuai abjad (A–Z), cara mana yang paling cepat?</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="checkDiag(1, false, this)" class="diag-btn-1 px-3.5 py-2 text-xs font-medium rounded-xl bg-white border border-ice-300 hover:bg-ice-100 transition">Mengecek satu per satu dari nomor 1</button>
+                  <button type="button" onclick="checkDiag(1, true, this)" class="diag-btn-1 px-3.5 py-2 text-xs font-medium rounded-xl bg-white border border-ice-300 hover:bg-ice-100 transition">Membuka bagian tengah daftar lalu mempersempit area pencarian</button>
+                </div>
+                <p id="diag-feedback-1" class="text-xs mt-2 hidden font-medium"></p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-sm font-semibold text-slate-800 mb-2">2. Apa tujuan utama menulis pseudocode sebelum mengetik kode program dalam bahasa C?</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="checkDiag(2, true, this)" class="diag-btn-2 px-3.5 py-2 text-xs font-medium rounded-xl bg-white border border-ice-300 hover:bg-ice-100 transition">Merancang alur logika penyelesaian masalah tanpa terikat aturan sintaks</button>
+                  <button type="button" onclick="checkDiag(2, false, this)" class="diag-btn-2 px-3.5 py-2 text-xs font-medium rounded-xl bg-white border border-ice-300 hover:bg-ice-100 transition">Menggantikan compiler agar program langsung berjalan tanpa kesalahan</button>
+                </div>
+                <p id="diag-feedback-2" class="text-xs mt-2 hidden font-medium"></p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/80 border border-ice-200">
+                <p class="text-sm font-semibold text-slate-800 mb-2">3. Dalam bahasa pemrograman C, struktur perulangan apa yang paling umum dipakai untuk memeriksa setiap elemen array dari indeks 0 sampai N-1?</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="checkDiag(3, false, this)" class="diag-btn-3 px-3.5 py-2 text-xs font-medium rounded-xl bg-white border border-ice-300 hover:bg-ice-100 transition">Percabangan if - else saja</button>
+                  <button type="button" onclick="checkDiag(3, true, this)" class="diag-btn-3 px-3.5 py-2 text-xs font-medium rounded-xl bg-white border border-ice-300 hover:bg-ice-100 transition">Perulangan for dengan variabel pencacah indeks</button>
+                </div>
+                <p id="diag-feedback-3" class="text-xs mt-2 hidden font-medium"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: LEVEL 1 - MASALAH KOMPUTASI & STRATEGI         -->
+        <!-- ========================================================= -->
+        <section id="section-bab1" class="module-section hidden tab-fade space-y-6">
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold">Level 1 • Bab 1 dari 5</span>
+              <span id="status-badge-1" class="text-xs font-bold px-3 py-1 rounded-full bg-ice-200 text-navy-900">Status: Sedang Dipelajari</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-navy-900 mb-2">Pengenalan Masalah Komputasi dan Strategi Algoritmik</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Tujuan Pembelajaran:</strong> Peserta didik mampu menguraikan masalah kompleks menjadi bagian lebih kecil dan menentukan strategi algoritmik yang tepat untuk menyelesaikannya.
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 space-y-6">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy-900 mb-2">A. Memahami dan Memecah Masalah (Dekomposisi)</h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                <strong>Masalah komputasi</strong> adalah masalah yang penyelesaiannya dapat dibantu dengan langkah-langkah terstruktur sehingga dapat dijalankan atau diuji menggunakan komputer. Sebelum menulis algoritma, kita melakukan <strong>dekomposisi</strong>, yaitu membagi masalah besar menjadi sub-masalah kecil yang lebih mudah dikelola.
+              </p>
+            </div>
+
+            <!-- Ilustrasi SVG Pohon Dekomposisi (Nuansa White, Ice Blue & Navy) -->
+            <div class="p-5 rounded-2xl bg-ice-50/90 border border-ice-300">
+              <p class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">Ilustrasi Visual: Pohon Dekomposisi Sistem Pengelolaan Nilai Kelas</p>
+              <svg viewBox="0 0 760 215" class="w-full h-auto max-w-4xl mx-auto">
+                <rect x="215" y="10" width="330" height="48" rx="14" fill="#001F4D" />
+                <text x="380" y="31" text-anchor="middle" fill="#DCEBFF" font-size="10" font-weight="bold">MASALAH UTAMA (KOMPLEKS)</text>
+                <text x="380" y="47" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Mengelola &amp; Menganalisis Nilai Satu Kelas</text>
+
+                <path d="M380 58 L380 82 M95 82 L665 82 M95 82 L95 106 M285 82 L285 106 M475 82 L475 106 M665 82 L665 106" stroke="#1E54A6" stroke-width="2.2" fill="none" />
+
+                <rect x="15" y="106" width="160" height="94" rx="14" fill="#ffffff" stroke="#1E54A6" stroke-width="1.8" />
+                <circle cx="95" cy="128" r="14" fill="#DCEBFF" />
+                <text x="95" y="133" text-anchor="middle" font-size="14">📥</text>
+                <text x="95" y="154" text-anchor="middle" fill="#001F4D" font-size="10.5" font-weight="bold">1. Input Data</text>
+                <text x="95" y="170" text-anchor="middle" fill="#475569" font-size="9.5">Baca nama &amp; skor siswa</text>
+                <text x="95" y="184" text-anchor="middle" fill="#1E54A6" font-size="9" font-family="monospace">array nilai[N]</text>
+
+                <rect x="205" y="106" width="160" height="94" rx="14" fill="#ffffff" stroke="#0284C7" stroke-width="1.8" />
+                <circle cx="285" cy="128" r="14" fill="#E0F2FE" />
+                <text x="285" y="133" text-anchor="middle" font-size="14">🧮</text>
+                <text x="285" y="154" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="bold">2. Hitung Rata-Rata</text>
+                <text x="285" y="170" text-anchor="middle" fill="#475569" font-size="9.5">Jumlahkan semua nilai</text>
+                <text x="285" y="184" text-anchor="middle" fill="#0284C7" font-size="9" font-family="monospace">total / N</text>
+
+                <rect x="395" y="106" width="160" height="94" rx="14" fill="#ffffff" stroke="#10B981" stroke-width="1.8" />
+                <circle cx="475" cy="128" r="14" fill="#D1FAE5" />
+                <text x="475" y="133" text-anchor="middle" font-size="14">🏆</text>
+                <text x="475" y="154" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="bold">3. Nilai Tertinggi</text>
+                <text x="475" y="170" text-anchor="middle" fill="#475569" font-size="9.5">Bandingkan tiap elemen</text>
+                <text x="475" y="184" text-anchor="middle" fill="#059669" font-size="9" font-family="monospace">if (nilai[i] &gt; max)</text>
+
+                <rect x="585" y="106" width="160" height="94" rx="14" fill="#ffffff" stroke="#F59E0B" stroke-width="1.8" />
+                <circle cx="665" cy="128" r="14" fill="#FEF3C7" />
+                <text x="665" y="133" text-anchor="middle" font-size="14">📊</text>
+                <text x="665" y="154" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold">4. Tampilkan Hasil</text>
+                <text x="665" y="170" text-anchor="middle" fill="#475569" font-size="9.5">Cetak rekap ke layar</text>
+                <text x="665" y="184" text-anchor="middle" fill="#D97706" font-size="9" font-family="monospace">printf(...)</text>
+              </svg>
+            </div>
+
+            <!-- Ilustrasi SVG Perbandingan Greedy vs Dynamic Programming -->
+            <div class="p-5 rounded-2xl bg-white/80 border border-ice-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Ilustrasi Perbandingan: Cara Kerja Greedy vs Pemrograman Dinamis (DP)</p>
+              <svg viewBox="0 0 760 140" class="w-full h-auto max-w-4xl mx-auto">
+                <rect x="10" y="10" width="355" height="120" rx="16" fill="#EAF1F8" stroke="#1E54A6" stroke-width="1.6" />
+                <text x="28" y="34" fill="#001F4D" font-size="12" font-weight="bold">⚡ Strategi Greedy (Pilihan Terbaik Sesaat)</text>
+                <text x="28" y="52" fill="#144085" font-size="10">Ambil langkah lokal paling optimal tanpa menengok ke belakang:</text>
+                <rect x="28" y="66" width="88" height="32" rx="8" fill="#001F4D" /><text x="72" y="86" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Rp5.000</text>
+                <text x="128" y="86" fill="#001F4D" font-size="14" font-weight="bold">+</text>
+                <rect x="142" y="66" width="88" height="32" rx="8" fill="#144085" /><text x="186" y="86" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Rp2.000</text>
+                <text x="242" y="86" fill="#001F4D" font-size="14" font-weight="bold">+</text>
+                <rect x="256" y="66" width="88" height="32" rx="8" fill="#1E54A6" /><text x="300" y="86" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Rp1.000</text>
+                <text x="28" y="116" fill="#001233" font-size="9.5" font-weight="bold">Target Rp8.000 tercapai dalam 3 lembar uang!</text>
+
+                <rect x="395" y="10" width="355" height="120" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" />
+                <text x="413" y="34" fill="#064E3B" font-size="12" font-weight="bold">🧠 Pemrograman Dinamis (Simpan Sub-Masalah)</text>
+                <text x="413" y="52" fill="#047857" font-size="10">Simpan hasil perhitungan sebelumnya di tabel agar dipakai ulang:</text>
+                <rect x="413" y="66" width="46" height="32" rx="8" fill="#ffffff" stroke="#10B981" /><text x="436" y="86" text-anchor="middle" fill="#065F46" font-size="10" font-family="monospace" font-weight="bold">F0=0</text>
+                <rect x="467" y="66" width="46" height="32" rx="8" fill="#ffffff" stroke="#10B981" /><text x="490" y="86" text-anchor="middle" fill="#065F46" font-size="10" font-family="monospace" font-weight="bold">F1=1</text>
+                <rect x="521" y="66" width="46" height="32" rx="8" fill="#A7F3D0" stroke="#059669" /><text x="544" y="86" text-anchor="middle" fill="#064E3B" font-size="10" font-family="monospace" font-weight="bold">F2=1</text>
+                <rect x="575" y="66" width="46" height="32" rx="8" fill="#6EE7B7" stroke="#059669" /><text x="598" y="86" text-anchor="middle" fill="#064E3B" font-size="10" font-family="monospace" font-weight="bold">F3=2</text>
+                <rect x="629" y="66" width="102" height="32" rx="8" fill="#059669" /><text x="680" y="86" text-anchor="middle" fill="#ffffff" font-size="10" font-family="monospace" font-weight="bold">F4 = F3+F2 = 3</text>
+                <text x="413" y="116" fill="#064E3B" font-size="9.5" font-weight="bold">Tidak ada perhitungan ulang yang sia-sia!</text>
+              </svg>
+            </div>
+
+            <!-- Strategi Greedy & Simulasi Interaktif -->
+            <div class="pt-3 border-t border-ice-200">
+              <h3 class="text-lg font-extrabold text-navy-900 mb-2">B. Strategi Algoritmik: Greedy</h3>
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                <strong>Greedy</strong> adalah strategi yang memilih pilihan terbaik pada setiap langkah berdasarkan kondisi saat itu, dengan harapan pilihan-pilihan tersebut menghasilkan solusi optimal. Contohnya adalah memilih pecahan uang terbesar terlebih dahulu untuk membentuk jumlah tertentu (misalnya <strong>Rp8.000</strong> dari pecahan Rp5.000, Rp2.000, dan Rp1.000).
+              </p>
+
+              <div class="p-5 rounded-2xl bg-ice-100/80 border border-ice-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h4 class="text-sm font-extrabold text-navy-900">Simulasi Interaktif Strategi Greedy: Penukaran Pecahan Uang</h4>
+                    <p class="text-xs text-slate-600">Pecahan tersedia: Rp5.000, Rp2.000, dan Rp1.000. Coba masukkan nominal kelipatan 1.000!</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="greedyInput" type="number" step="1000" min="1000" max="50000" value="8000" class="w-32 px-3 py-2 text-sm font-mono bg-white border border-ice-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900" />
+                    <button type="button" onclick="runGreedySim()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition shadow-xs">
+                      Hitung Greedy
+                    </button>
+                  </div>
+                </div>
+                <div id="greedyResult" class="bg-white/95 rounded-xl p-4 border border-ice-200 text-sm text-slate-700"></div>
+              </div>
+            </div>
+
+            <!-- Pemrograman Dinamis Sederhana & Simulasi Fibonacci -->
+            <div class="pt-3 border-t border-ice-200">
+              <h3 class="text-lg font-extrabold text-navy-900 mb-2">C. Pemrograman Dinamis Sederhana (Dynamic Programming)</h3>
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                <strong>Pemrograman dinamis</strong> menyelesaikan masalah dengan memecahnya menjadi sub-masalah yang saling berkaitan, lalu <strong>menyimpan hasil sub-masalah</strong> (tabel memo/array) agar tidak perlu menghitungnya berulang kali. Contoh klasiknya adalah <strong>deret Fibonacci</strong> (<code class="font-mono bg-ice-100 px-1.5 py-0.5 rounded">0, 1, 1, 2, 3, 5, 8, ...</code>).
+              </p>
+
+              <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h4 class="text-sm font-bold text-emerald-950">Simulasi Tabel Penyimpanan Sub-Masalah: Deret Fibonacci</h4>
+                    <p class="text-xs text-emerald-800">Pilih jumlah suku (N) untuk melihat bagaimana hasil sebelumnya disimpan dan dipakai ulang.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <label for="fiboInput" class="text-xs font-semibold text-emerald-900">Jumlah Suku:</label>
+                    <input id="fiboInput" type="number" min="3" max="12" value="7" class="w-20 px-3 py-2 text-sm font-mono bg-white border border-emerald-300 rounded-xl focus:outline-none" />
+                    <button type="button" onclick="runFiboSim()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                      Bangun Tabel
+                    </button>
+                  </div>
+                </div>
+                <div id="fiboResult" class="bg-white rounded-xl p-4 border border-emerald-100 overflow-x-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL TANTANGAN LEVEL 1 -->
+          <div id="challenge-container-1"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: LEVEL 2 - ALGORITMA PENCARIAN (SEARCHING)      -->
+        <!-- ========================================================= -->
+        <section id="section-bab2" class="module-section hidden tab-fade space-y-6">
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold">Level 2 • Bab 2 dari 5</span>
+              <span id="status-badge-2" class="text-xs font-bold px-3 py-1 rounded-full bg-ice-200 text-navy-900">Status: Sedang Dipelajari</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-navy-900 mb-2">Algoritma Pencarian (Searching) Lanjutan</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Tujuan Pembelajaran:</strong> Peserta didik mampu membandingkan alur kerja serta kondisi penggunaan algoritma <em>Linear Search</em> dan <em>Binary Search</em> dalam menemukan data pada array.
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 space-y-6">
+            <div class="p-5 rounded-2xl bg-ice-50/90 border border-ice-300">
+              <p class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">Ilustrasi Visual: Intuisi Pencarian Beruntun vs Bagi Dua</p>
+              <svg viewBox="0 0 760 155" class="w-full h-auto max-w-4xl mx-auto">
+                <rect x="10" y="10" width="355" height="135" rx="16" fill="#ffffff" stroke="#BFD9FF" stroke-width="1.8" />
+                <text x="28" y="34" fill="#001F4D" font-size="12" font-weight="bold">1. Linear Search (Cek Satu per Satu)</text>
+                <text x="28" y="51" fill="#475569" font-size="10">Cocok untuk data acak; memeriksa dari indeks 0 berurutan:</text>
+                <g transform="translate(28, 66)">
+                  <rect x="0" y="0" width="46" height="34" rx="8" fill="#EAF1F8" stroke="#94A3B8" /><text x="23" y="21" text-anchor="middle" font-size="11" font-family="monospace">70</text>
+                  <path d="M48 17 L60 17" stroke="#001F4D" stroke-width="1.8" />
+                  <rect x="62" y="0" width="46" height="34" rx="8" fill="#EAF1F8" stroke="#94A3B8" /><text x="85" y="21" text-anchor="middle" font-size="11" font-family="monospace">85</text>
+                  <path d="M110 17 L122 17" stroke="#001F4D" stroke-width="1.8" />
+                  <rect x="124" y="0" width="46" height="34" rx="8" fill="#EAF1F8" stroke="#94A3B8" /><text x="147" y="21" text-anchor="middle" font-size="11" font-family="monospace">90</text>
+                  <path d="M172 17 L184 17" stroke="#001F4D" stroke-width="1.8" />
+                  <rect x="186" y="0" width="46" height="34" rx="8" fill="#10B981" /><text x="209" y="21" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace" font-weight="bold">75✓</text>
+                  <rect x="248" y="0" width="46" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 3" /><text x="271" y="21" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">80</text>
+                </g>
+                <text x="28" y="124" fill="#001F4D" font-size="9.5" font-weight="bold">Kompleksitas Terburuk: O(n) — Cek semua elemen</text>
+
+                <rect x="395" y="10" width="355" height="135" rx="16" fill="#ffffff" stroke="#A7F3D0" stroke-width="1.8" />
+                <text x="413" y="34" fill="#047857" font-size="12" font-weight="bold">2. Binary Search (Belah Tengah / Mid)</text>
+                <text x="413" y="51" fill="#475569" font-size="10">Wajib data terurut; langsung lompat ke indeks tengah:</text>
+                <g transform="translate(413, 66)">
+                  <rect x="0" y="0" width="122" height="34" rx="8" fill="#EAF1F8" stroke="#CBD5E1" />
+                  <text x="61" y="21" text-anchor="middle" fill="#64748B" font-size="9.5">10, 20, 30 (Dibuang)</text>
+                  <rect x="130" y="0" width="48" height="34" rx="8" fill="#001F4D" />
+                  <text x="154" y="15" text-anchor="middle" fill="#DCEBFF" font-size="7.5" font-weight="bold">MID</text>
+                  <text x="154" y="27" text-anchor="middle" fill="#ffffff" font-size="11" font-family="monospace" font-weight="bold">40</text>
+                  <path d="M180 17 L194 17" stroke="#059669" stroke-width="2" />
+                  <rect x="196" y="0" width="118" height="34" rx="8" fill="#D1FAE5" stroke="#10B981" />
+                  <text x="255" y="21" text-anchor="middle" fill="#065F46" font-size="10" font-family="monospace" font-weight="bold">50, [60✓], 70</text>
+                </g>
+                <text x="413" y="124" fill="#047857" font-size="9.5" font-weight="bold">Kompleksitas Terburuk: O(log n) — Pangkas 50% tiap langkah</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-white/80 border border-ice-200">
+                <h3 class="text-base font-extrabold text-navy-900 mb-2">1. Linear Search (Pencarian Beruntun)</h3>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                  Memeriksa data <strong>satu per satu dari awal</strong> (indeks 0) sampai data yang dicari ditemukan atau seluruh elemen selesai diperiksa. Algoritma ini dapat digunakan <strong>meskipun data belum terurut</strong>.
+                </p>
+                <div class="p-3 rounded-xl bg-ice-50 border border-ice-200 text-xs text-slate-600 space-y-1">
+                  <p class="font-bold text-slate-800">Contoh Data: <code class="font-mono">[70, 85, 90, 75, 80]</code> • Cari: <code class="font-mono font-bold text-navy-900">75</code></p>
+                  <p>• Indeks 0 (70) → Belum sesuai</p>
+                  <p>• Indeks 1 (85) → Belum sesuai</p>
+                  <p>• Indeks 2 (90) → Belum sesuai</p>
+                  <p class="text-emerald-700 font-semibold">• Indeks 3 (75) → Data ditemukan pada posisi ke-4 (indeks 3)!</p>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white/80 border border-ice-200">
+                <h3 class="text-base font-extrabold text-navy-900 mb-2">2. Binary Search (Pencarian Bagi Dua)</h3>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                  Membagi area pencarian menjadi <strong>dua bagian secara berulang</strong> dengan memeriksa elemen tengah (<em>mid</em>). Algoritma ini <strong>hanya dapat digunakan jika data sudah terurut</strong>.
+                </p>
+                <div class="p-3 rounded-xl bg-ice-50 border border-ice-200 text-xs text-slate-600 space-y-1">
+                  <p class="font-bold text-slate-800">Contoh Terurut: <code class="font-mono">[10, 20, 30, 40, 50, 60, 70]</code> • Cari: <code class="font-mono font-bold text-navy-900">60</code></p>
+                  <p>• Cek tengah (indeks 3): nilai <strong>40</strong>. Karena 60 &gt; 40, lanjut ke bagian kanan.</p>
+                  <p class="text-emerald-700 font-semibold">• Cek tengah bagian kanan (indeks 5): nilai <strong>60</strong> → Data ditemukan hanya dalam 2 langkah!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIMULASI VISUAL INTERAKTIF SEARCHING -->
+            <div class="p-5 rounded-2xl bg-ice-100/80 border-2 border-ice-300 space-y-4">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">Laboratorium Interaktif Searching</span>
+                  <h4 class="text-base font-extrabold text-navy-900">Simulasi Step-by-Step dengan Angka Custom &amp; Perbandingan Langsung</h4>
+                  <p class="text-xs text-slate-600">Ubah daftar angka dan target pencarian sesukamu, lalu bandingkan langkah <strong>Linear Search</strong> vs <strong>Binary Search</strong> secara bersamaan!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="randomizeSearchData()" class="px-3 py-2 rounded-xl bg-white border border-ice-300 hover:bg-ice-200 text-navy-900 text-xs font-bold transition">
+                    🎲 Acak Angka
+                  </button>
+                  <button type="button" onclick="setSearchPreset()" class="px-3 py-2 rounded-xl bg-white border border-ice-300 hover:bg-ice-200 text-navy-900 text-xs font-semibold transition">
+                    Preset Modul
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-xl bg-white/95 border border-ice-200">
+                <div class="md:col-span-6">
+                  <label for="searchCustomArray" class="block text-[11px] font-bold text-navy-900 mb-1">Daftar Angka Array (pisahkan dengan koma, 4–10 angka):</label>
+                  <input id="searchCustomArray" type="text" value="10, 20, 30, 40, 50, 60, 70" class="w-full px-3 py-2 text-xs sm:text-sm font-mono bg-ice-50 border border-ice-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900" />
+                </div>
+                <div class="md:col-span-3">
+                  <label for="searchCustomTarget" class="block text-[11px] font-bold text-navy-900 mb-1">Angka yang Dicari (Target):</label>
+                  <input id="searchCustomTarget" type="number" value="60" class="w-full px-3 py-2 text-xs sm:text-sm font-mono bg-ice-50 border border-ice-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900" />
+                </div>
+                <div class="md:col-span-3 flex items-end">
+                  <button type="button" onclick="applyCustomSearchData()" class="w-full py-2 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition">
+                    Terapkan Data ✓
+                  </button>
+                </div>
+              </div>
+
+              <div id="searchInputNotice" class="hidden p-2.5 rounded-xl bg-amber-100 border border-amber-300 text-xs font-semibold text-amber-950"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white/95 p-3 rounded-xl border border-ice-200">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="prevSearchStep()" class="px-3 py-2 rounded-xl bg-ice-100 hover:bg-ice-200 text-navy-900 text-xs font-bold transition">
+                    ◀ Sebelumnya
+                  </button>
+                  <button type="button" onclick="nextSearchStep()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition shadow-xs">
+                    Langkah Berikutnya ▶
+                  </button>
+                  <button type="button" id="searchAutoPlayBtn" onclick="toggleSearchAutoPlay()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                    ⏵ Putar Otomatis
+                  </button>
+                  <button type="button" onclick="resetSearchSim()" class="px-3 py-2 rounded-xl bg-white border border-ice-300 hover:bg-ice-100 text-slate-700 text-xs font-semibold transition">
+                    Reset
+                  </button>
+                </div>
+                <div class="text-xs font-mono font-bold text-navy-900 bg-ice-100 px-3 py-1.5 rounded-lg border border-ice-300">
+                  Langkah Simulasi: <span id="searchStepCounter">0</span> / <span id="searchMaxStepCounter">0</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="bg-white/95 rounded-2xl border border-ice-200 p-4 flex flex-col justify-between space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">1. Linear Search (Beruntun)</span>
+                      <span id="linearStepBadge" class="text-xs font-mono font-bold text-slate-600">Langkah: 0</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-3">Memeriksa dari indeks 0 satu per satu tanpa membelah array.</p>
+                    <div id="linearVisualArray" class="flex flex-wrap items-center justify-center gap-2 my-2"></div>
+                  </div>
+                  <div id="linearVisualStatus" class="p-3 rounded-xl bg-ice-50 border border-ice-200 text-xs text-slate-700 font-medium">
+                    Klik <strong>"Langkah Berikutnya ▶"</strong> untuk mulai.
+                  </div>
+                </div>
+
+                <div class="bg-white/95 rounded-2xl border border-ice-200 p-4 flex flex-col justify-between space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">2. Binary Search (Bagi Dua)</span>
+                      <span id="binaryStepBadge" class="text-xs font-mono font-bold text-slate-600">Langkah: 0</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-3">Menggunakan batas <code class="font-mono">Low</code>, <code class="font-mono">Mid</code>, dan <code class="font-mono">High</code> pada data terurut.</p>
+                    <div id="binaryVisualArray" class="flex flex-wrap items-center justify-center gap-2 my-2"></div>
+                  </div>
+                  <div id="binaryVisualStatus" class="p-3 rounded-xl bg-ice-50 border border-ice-200 text-xs text-slate-700 font-medium">
+                    Klik <strong>"Langkah Berikutnya ▶"</strong> untuk mulai.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base font-extrabold text-navy-900 mb-3">Perbandingan Linear Search dan Binary Search</h3>
+              <div class="overflow-x-auto rounded-2xl border border-ice-200 bg-white/90">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-ice-100 text-navy-900 font-bold">
+                    <tr>
+                      <th class="p-3 border-b border-ice-200">Aspek</th>
+                      <th class="p-3 border-b border-ice-200">Linear Search</th>
+                      <th class="p-3 border-b border-ice-200">Binary Search</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-ice-200 text-slate-700">
+                    <tr>
+                      <td class="p-3 font-semibold">Cara kerja</td>
+                      <td class="p-3">Memeriksa data satu per satu dari awal</td>
+                      <td class="p-3">Membagi area pencarian menjadi dua bagian</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-semibold">Syarat data</td>
+                      <td class="p-3">Tidak harus terurut</td>
+                      <td class="p-3">Wajib sudah terurut</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-semibold">Kompleksitas waktu terburuk</td>
+                      <td class="p-3 font-mono font-bold text-amber-700">O(n)</td>
+                      <td class="p-3 font-mono font-bold text-emerald-700">O(log n)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="challenge-container-2"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: LEVEL 3 - ALGORITMA PENGURUTAN (SORTING)       -->
+        <!-- ========================================================= -->
+        <section id="section-bab3" class="module-section hidden tab-fade space-y-6">
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold">Level 3 • Bab 3 dari 5</span>
+              <span id="status-badge-3" class="text-xs font-bold px-3 py-1 rounded-full bg-ice-200 text-navy-900">Status: Sedang Dipelajari</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-navy-900 mb-2">Algoritma Pengurutan (Sorting) Lanjutan</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Tujuan Pembelajaran:</strong> Peserta didik mampu mensimulasikan langkah-langkah pengurutan data menggunakan metode pengurutan efisien seperti <em>Merge Sort</em> dan <em>Quick Sort</em>.
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 space-y-6">
+            <div class="p-5 rounded-2xl bg-ice-50/90 border border-ice-300">
+              <p class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">Ilustrasi Visual: Arsitektur Divide &amp; Conquer pada Merge Sort vs Partisi Pivot pada Quick Sort</p>
+              <svg viewBox="0 0 760 175" class="w-full h-auto max-w-4xl mx-auto">
+                <rect x="10" y="10" width="355" height="155" rx="16" fill="#ffffff" stroke="#A7F3D0" stroke-width="1.8" />
+                <text x="28" y="32" fill="#047857" font-size="11.5" font-weight="bold">1. Merge Sort (Belah Dua Lalu Gabung Terurut)</text>
+                <rect x="135" y="42" width="105" height="24" rx="6" fill="#ECFDF5" stroke="#10B981" />
+                <text x="187" y="58" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold">[8, 3, 6, 2]</text>
+                <path d="M160 66 L115 84 M215 66 L260 84" stroke="#10B981" stroke-width="1.6" />
+                <rect x="75" y="84" width="76" height="22" rx="6" fill="#D1FAE5" /><text x="113" y="99" text-anchor="middle" font-size="9.5" font-family="monospace">[8, 3]</text>
+                <rect x="225" y="84" width="76" height="22" rx="6" fill="#D1FAE5" /><text x="263" y="99" text-anchor="middle" font-size="9.5" font-family="monospace">[6, 2]</text>
+                <path d="M113 106 L160 124 M263 106 L215 124" stroke="#059669" stroke-width="1.6" />
+                <rect x="125" y="124" width="125" height="26" rx="7" fill="#059669" />
+                <text x="187" y="141" text-anchor="middle" fill="#ffffff" font-size="10" font-family="monospace" font-weight="bold">Merge: [2, 3, 6, 8]</text>
+
+                <rect x="395" y="10" width="355" height="155" rx="16" fill="#ffffff" stroke="#BFD9FF" stroke-width="1.8" />
+                <text x="413" y="32" fill="#001F4D" font-size="11.5" font-weight="bold">2. Quick Sort (Tentukan Pivot &amp; Partisi Kiri/Kanan)</text>
+                <rect x="505" y="42" width="135" height="24" rx="6" fill="#EAF1F8" stroke="#1E54A6" />
+                <text x="572" y="58" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold">[6, 3, 8, 2, (5)]</text>
+                <path d="M540 66 L480 86 M572 66 L572 86 M605 66 L665 86" stroke="#1E54A6" stroke-width="1.6" />
+                <rect x="425" y="86" width="102" height="24" rx="6" fill="#E0F2FE" stroke="#0284C7" />
+                <text x="476" y="102" text-anchor="middle" fill="#0369A1" font-size="9.5" font-family="monospace">&lt;5: [3, 2]</text>
+                <rect x="537" y="86" width="70" height="24" rx="6" fill="#001F4D" />
+                <text x="572" y="102" text-anchor="middle" fill="#ffffff" font-size="9.5" font-family="monospace" font-weight="bold">Pivot: 5</text>
+                <rect x="617" y="86" width="102" height="24" rx="6" fill="#FEF3C7" stroke="#F59E0B" />
+                <text x="668" y="102" text-anchor="middle" fill="#B45309" font-size="9.5" font-family="monospace">&gt;5: [6, 8]</text>
+                <rect x="500" y="124" width="145" height="26" rx="7" fill="#144085" />
+                <text x="572" y="141" text-anchor="middle" fill="#ffffff" font-size="10" font-family="monospace" font-weight="bold">Hasil: [2, 3, 5, 6, 8]</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-white/80 border border-ice-200">
+                <h3 class="text-base font-extrabold text-navy-900 mb-2">1. Merge Sort (Divide and Conquer)</h3>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                  Menggunakan pendekatan <strong>divide and conquer</strong>: membagi kumpulan data menjadi bagian-bagian kecil hingga tersisa satu elemen, lalu menggabungkannya kembali secara terurut.
+                </p>
+                <div class="p-3 rounded-xl bg-ice-50 border border-ice-200 text-xs text-slate-600 space-y-1">
+                  <p class="font-bold text-slate-800">Contoh Data: <code class="font-mono">[8, 3, 6, 2]</code></p>
+                  <p>1. Bagi dua menjadi <code class="font-mono">[8, 3]</code> dan <code class="font-mono">[6, 2]</code></p>
+                  <p>2. Bagi kembali menjadi <code class="font-mono">[8]</code>, <code class="font-mono">[3]</code>, <code class="font-mono">[6]</code>, <code class="font-mono">[2]</code></p>
+                  <p>3. Gabungkan terurut: <code class="font-mono">[3, 8]</code> dan <code class="font-mono">[2, 6]</code></p>
+                  <p class="text-emerald-700 font-semibold">4. Hasil akhir: <code class="font-mono">[2, 3, 6, 8]</code></p>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white/80 border border-ice-200">
+                <h3 class="text-base font-extrabold text-navy-900 mb-2">2. Quick Sort (Partisi Pivot)</h3>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                  Memilih satu elemen sebagai <strong>pivot</strong>, lalu mempartisi data menjadi kelompok elemen yang lebih kecil dari pivot dan kelompok elemen yang lebih besar dari pivot secara berulang.
+                </p>
+                <div class="p-3 rounded-xl bg-ice-50 border border-ice-200 text-xs text-slate-600 space-y-1">
+                  <p class="font-bold text-slate-800">Contoh Data: <code class="font-mono">[6, 3, 8, 2, 5]</code> • Pivot: <code class="font-mono font-bold text-emerald-700">5</code></p>
+                  <p>1. Kelompok lebih kecil dari 5: <code class="font-mono">[3, 2]</code></p>
+                  <p>2. Kelompok lebih besar dari 5: <code class="font-mono">[6, 8]</code></p>
+                  <p>3. Urutkan masing-masing sub-kelompok: <code class="font-mono">[2, 3]</code> dan <code class="font-mono">[6, 8]</code></p>
+                  <p class="text-emerald-700 font-semibold">4. Gabungkan dengan pivot: <code class="font-mono">[2, 3, 5, 6, 8]</code></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIMULASI INTERAKTIF SORTING -->
+            <div class="p-5 rounded-2xl bg-ice-100/80 border-2 border-ice-300 space-y-4">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">Laboratorium Interaktif Sorting</span>
+                  <h4 class="text-base font-extrabold text-navy-900">Simulasi Step-by-Step Merge Sort &amp; Quick Sort dengan Angka Custom</h4>
+                  <p class="text-xs text-slate-600">Masukkan deretan angka acakmu sendiri (4–8 angka) dan amati proses pembelahan <strong>Merge Sort</strong> maupun partisi pivot <strong>Quick Sort</strong> tahap demi tahap!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="randomizeSortData()" class="px-3 py-2 rounded-xl bg-white border border-ice-300 hover:bg-ice-200 text-navy-900 text-xs font-bold transition">
+                    🎲 Acak Angka
+                  </button>
+                  <button type="button" onclick="setSortPreset()" class="px-3 py-2 rounded-xl bg-white border border-ice-300 hover:bg-ice-200 text-navy-900 text-xs font-semibold transition">
+                    Preset Modul
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-xl bg-white/95 border border-ice-200">
+                <div class="md:col-span-9">
+                  <label for="sortCustomArray" class="block text-[11px] font-bold text-navy-900 mb-1">Masukkan Angka Belum Terurut (pisahkan dengan koma, 4–8 angka):</label>
+                  <input id="sortCustomArray" type="text" value="6, 3, 8, 2, 5" class="w-full px-3 py-2 text-xs sm:text-sm font-mono bg-ice-50 border border-ice-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900" />
+                </div>
+                <div class="md:col-span-3 flex items-end">
+                  <button type="button" onclick="applyCustomSortData()" class="w-full py-2 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition">
+                    Terapkan Angka ✓
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white/95 p-3 rounded-xl border border-ice-200">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="prevSortStep()" class="px-3 py-2 rounded-xl bg-ice-100 hover:bg-ice-200 text-navy-900 text-xs font-bold transition">
+                    ◀ Tahap Sebelumnya
+                  </button>
+                  <button type="button" onclick="nextSortStep()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition shadow-xs">
+                    Tahap Berikutnya ▶
+                  </button>
+                  <button type="button" id="sortAutoPlayBtn" onclick="toggleSortAutoPlay()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                    ⏵ Putar Otomatis
+                  </button>
+                  <button type="button" onclick="resetSortSim()" class="px-3 py-2 rounded-xl bg-white border border-ice-300 hover:bg-ice-100 text-slate-700 text-xs font-semibold transition">
+                    Reset
+                  </button>
+                </div>
+                <div class="text-xs font-mono font-bold text-navy-900 bg-ice-100 px-3 py-1.5 rounded-lg border border-ice-300">
+                  Tahap: <span id="sortStepCounter">1</span> / <span id="sortMaxStepCounter">1</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="bg-white/95 rounded-2xl border border-ice-200 p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">1. Merge Sort (Divide &amp; Merge)</span>
+                    <span id="mergeStageBadge" class="text-xs font-mono font-bold text-slate-500">Tahap 1</span>
+                  </div>
+                  <div id="mergeVisualStages" class="space-y-2"></div>
+                </div>
+
+                <div class="bg-white/95 rounded-2xl border border-ice-200 p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">2. Quick Sort (Partisi Pivot)</span>
+                    <span id="quickStageBadge" class="text-xs font-mono font-bold text-slate-500">Tahap 1</span>
+                  </div>
+                  <div id="quickVisualStages" class="space-y-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base font-extrabold text-navy-900 mb-3">Perbandingan Merge Sort dan Quick Sort</h3>
+              <div class="overflow-x-auto rounded-2xl border border-ice-200 bg-white/90">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-ice-100 text-navy-900 font-bold">
+                    <tr>
+                      <th class="p-3 border-b border-ice-200">Aspek</th>
+                      <th class="p-3 border-b border-ice-200">Merge Sort</th>
+                      <th class="p-3 border-b border-ice-200">Quick Sort</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-ice-200 text-slate-700">
+                    <tr>
+                      <td class="p-3 font-semibold">Cara kerja</td>
+                      <td class="p-3">Membagi data menjadi bagian kecil, lalu menggabungkan terurut</td>
+                      <td class="p-3">Memilih pivot dan mempartisi data kecil/besar</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-semibold">Kompleksitas waktu</td>
+                      <td class="p-3 font-mono font-bold text-emerald-700">O(n log n)</td>
+                      <td class="p-3 font-mono font-bold text-amber-700">Rata-rata O(n log n), terburuk O(n²)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-semibold">Karakteristik</td>
+                      <td class="p-3">Waktu eksekusi relatif konsisten, perlu memori tambahan</td>
+                      <td class="p-3">Sangat cepat di praktik, bergantung pemilihan pivot</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="challenge-container-3"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: LEVEL 4 - ANALISIS EFISIENSI ALGORITMA         -->
+        <!-- ========================================================= -->
+        <section id="section-bab4" class="module-section hidden tab-fade space-y-6">
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold">Level 4 • Bab 4 dari 5</span>
+              <span id="status-badge-4" class="text-xs font-bold px-3 py-1 rounded-full bg-ice-200 text-navy-900">Status: Sedang Dipelajari</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-navy-900 mb-2">Analisis Efisiensi Algoritma</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Tujuan Pembelajaran:</strong> Peserta didik mampu mengevaluasi dan memilih algoritma yang paling efisien berdasarkan jumlah langkah eksekusi (kompleksitas waktu) dan kebutuhan memori (kompleksitas ruang).
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <h3 class="text-base font-extrabold text-navy-900 mb-2">A. Kompleksitas Waktu (Time Complexity)</h3>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                  Menggambarkan bagaimana jumlah langkah kerja algoritma bertambah ketika ukuran data (<em>n</em>) semakin besar, dinyatakan dengan <strong>Notasi Big O</strong>:
+                </p>
+                <div class="overflow-x-auto rounded-2xl border border-ice-200 bg-white/90">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-ice-100 font-bold text-navy-900">
+                      <tr>
+                        <th class="p-2.5 border-b border-ice-200">Notasi</th>
+                        <th class="p-2.5 border-b border-ice-200">Gambaran Sederhana</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-ice-200 text-slate-700">
+                      <tr><td class="p-2.5 font-mono font-bold text-emerald-700">O(1)</td><td class="p-2.5">Jumlah langkah relatif tetap, tidak bergantung ukuran data.</td></tr>
+                      <tr><td class="p-2.5 font-mono font-bold text-sky-700">O(log n)</td><td class="p-2.5">Langkah bertambah sangat lambat karena area dibagi dua.</td></tr>
+                      <tr><td class="p-2.5 font-mono font-bold text-navy-900">O(n)</td><td class="p-2.5">Langkah bertambah sebanding lurus dengan jumlah data.</td></tr>
+                      <tr><td class="p-2.5 font-mono font-bold text-amber-700">O(n log n)</td><td class="p-2.5">Lebih besar dari O(n), tetapi jauh lebih efisien dari O(n²).</td></tr>
+                      <tr><td class="p-2.5 font-mono font-bold text-rose-700">O(n²)</td><td class="p-2.5">Langkah melonjak drastis saat jumlah data membesar.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-white/85 border border-ice-200">
+                  <h3 class="text-base font-extrabold text-navy-900 mb-1.5">B. Kompleksitas Ruang (Space Complexity)</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+                    Menggambarkan banyaknya <strong>ruang memori tambahan</strong> yang dibutuhkan algoritma saat berjalan.
+                  </p>
+                  <svg viewBox="0 0 380 95" class="w-full h-auto">
+                    <rect x="6" y="8" width="176" height="80" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+                    <text x="94" y="26" text-anchor="middle" fill="#065F46" font-size="10" font-weight="bold">In-Place: Ruang O(1)</text>
+                    <rect x="34" y="38" width="120" height="22" rx="6" fill="#ffffff" stroke="#059669" />
+                    <text x="94" y="53" text-anchor="middle" fill="#047857" font-size="9" font-family="monospace">Array Asli + 2 Var</text>
+                    <text x="94" y="76" text-anchor="middle" fill="#065F46" font-size="8.5">Hemat RAM (Binary Search)</text>
+
+                    <rect x="198" y="8" width="176" height="80" rx="12" fill="#EAF1F8" stroke="#1E54A6" stroke-width="1.5" />
+                    <text x="286" y="26" text-anchor="middle" fill="#001F4D" font-size="10" font-weight="bold">Aux Memory: Ruang O(n)</text>
+                    <rect x="214" y="38" width="66" height="22" rx="6" fill="#ffffff" stroke="#1E54A6" />
+                    <text x="247" y="53" text-anchor="middle" fill="#001F4D" font-size="8.5" font-family="monospace">Array Asli</text>
+                    <rect x="288" y="38" width="72" height="22" rx="6" fill="#DCEBFF" stroke="#1E54A6" />
+                    <text x="324" y="53" text-anchor="middle" fill="#001F4D" font-size="8.5" font-family="monospace">+Salinan[n]</text>
+                    <text x="286" y="76" text-anchor="middle" fill="#001F4D" font-size="8.5">Perlu Array Bantu (Merge Sort)</text>
+                  </svg>
+                </div>
+
+                <!-- Kalkulator & Grafik SVG Interaktif Big O -->
+                <div class="p-5 rounded-2xl bg-ice-100/80 border border-ice-300">
+                  <div class="flex items-center justify-between mb-2">
+                    <h4 class="text-sm font-extrabold text-navy-900">Simulator Pertumbuhan Langkah Big O</h4>
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white border border-ice-300 text-navy-900">
+                      Ukuran Data (n) = <span id="bigONValue">16</span>
+                    </span>
+                  </div>
+                  <input id="bigOSlider" type="range" min="4" max="64" step="4" value="16" oninput="updateBigOSim()" class="w-full accent-navy-900 cursor-pointer mb-3" />
+
+                  <div class="bg-white rounded-xl p-3 border border-ice-200 mb-3">
+                    <svg id="bigOSvg" viewBox="0 0 360 150" class="w-full h-36 overflow-visible">
+                      <line x1="30" y1="130" x2="345" y2="130" stroke="#94A3B8" stroke-width="1.5" />
+                      <line x1="30" y1="10" x2="30" y2="130" stroke="#94A3B8" stroke-width="1.5" />
+                      <path d="M 30 125 L 340 125" fill="none" stroke="#10B981" stroke-width="2" />
+                      <path d="M 30 125 Q 150 112 340 106" fill="none" stroke="#0284C7" stroke-width="2" />
+                      <path d="M 30 125 L 340 75" fill="none" stroke="#001F4D" stroke-width="2" />
+                      <path d="M 30 125 Q 190 95 340 42" fill="none" stroke="#D97706" stroke-width="2" />
+                      <path d="M 30 125 Q 140 115 220 12" fill="none" stroke="#E11D48" stroke-width="2.5" />
+                      <text x="230" y="18" font-size="9" fill="#E11D48" font-weight="bold">O(n²)</text>
+                      <text x="295" y="38" font-size="9" fill="#D97706" font-weight="bold">O(n log n)</text>
+                      <text x="315" y="72" font-size="9" fill="#001F4D" font-weight="bold">O(n)</text>
+                      <text x="302" y="102" font-size="9" fill="#0284C7" font-weight="bold">O(log n)</text>
+                      <text x="315" y="121" font-size="9" fill="#10B981" font-weight="bold">O(1)</text>
+                      <text x="165" y="145" font-size="9" fill="#64748B">Ukuran Input (n) →</text>
+                    </svg>
+                  </div>
+
+                  <div id="bigOMetrics" class="grid grid-cols-5 gap-1.5 text-center text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="challenge-container-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: LEVEL 5 - PSEUDOCODE & IMPLEMENTASI BAHASA C   -->
+        <!-- ========================================================= -->
+        <section id="section-bab5" class="module-section hidden tab-fade space-y-6">
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold">Level 5 (Final) • Bab 5 dari 5</span>
+              <span id="status-badge-5" class="text-xs font-bold px-3 py-1 rounded-full bg-ice-200 text-navy-900">Status: Sedang Dipelajari</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-navy-900 mb-2">Implementasi Algoritma ke dalam Pseudocode dan Bahasa C</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Tujuan Pembelajaran:</strong> Peserta didik mampu merancang dan mengimplementasikan solusi algoritmik ke dalam pseudocode serta kode program bahasa C dengan tepat.
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 space-y-6">
+            <!-- Ilustrasi SVG Alur Transisi Pseudocode -> Bahasa C (Nuansa Navy & Ice Blue) -->
+            <div class="p-5 rounded-2xl bg-ice-50/90 border border-ice-300">
+              <p class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">Ilustrasi Alur Transisi: Dari Logika Masalah ke Eksekusi Program Bahasa C</p>
+              <svg viewBox="0 0 760 115" class="w-full h-auto max-w-4xl mx-auto">
+                <rect x="10" y="15" width="165" height="84" rx="14" fill="#ffffff" stroke="#1E54A6" stroke-width="1.8" />
+                <text x="92" y="38" text-anchor="middle" fill="#001F4D" font-size="10.5" font-weight="bold">1. Analisis Masalah</text>
+                <text x="92" y="55" text-anchor="middle" fill="#475569" font-size="9">Input: array nilai[5]</text>
+                <text x="92" y="69" text-anchor="middle" fill="#475569" font-size="9">Target: int cari</text>
+                <text x="92" y="85" text-anchor="middle" fill="#1E54A6" font-size="8.5" font-weight="bold">Dekomposisi &amp; Pola</text>
+
+                <path d="M178 57 L202 57" stroke="#001F4D" stroke-width="2.2" />
+
+                <rect x="205" y="15" width="165" height="84" rx="14" fill="#ffffff" stroke="#0284C7" stroke-width="1.8" />
+                <text x="287" y="38" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="bold">2. Pseudocode</text>
+                <text x="287" y="55" text-anchor="middle" fill="#475569" font-size="9" font-family="monospace">Untuk i = 0..4</text>
+                <text x="287" y="69" text-anchor="middle" fill="#475569" font-size="9" font-family="monospace">Jika data[i]=cari</text>
+                <text x="287" y="85" text-anchor="middle" fill="#0284C7" font-size="8.5" font-weight="bold">Bebas Aturan Sintaks</text>
+
+                <path d="M373 57 L397 57" stroke="#001F4D" stroke-width="2.2" />
+
+                <rect x="400" y="15" width="165" height="84" rx="14" fill="#001F4D" stroke="#BFD9FF" stroke-width="1.8" />
+                <text x="482" y="38" text-anchor="middle" fill="#DCEBFF" font-size="10.5" font-weight="bold">3. Kode Bahasa C</text>
+                <text x="482" y="55" text-anchor="middle" fill="#6EE7B7" font-size="9" font-family="monospace">#include &lt;stdio.h&gt;</text>
+                <text x="482" y="69" text-anchor="middle" fill="#ffffff" font-size="9" font-family="monospace">for / if / break</text>
+                <text x="482" y="85" text-anchor="middle" fill="#FBBF24" font-size="8.5" font-weight="bold">Kompilasi GCC</text>
+
+                <path d="M568 57 L592 57" stroke="#059669" stroke-width="2.2" />
+
+                <rect x="595" y="15" width="155" height="84" rx="14" fill="#064E3B" stroke="#34D399" stroke-width="1.8" />
+                <text x="672" y="38" text-anchor="middle" fill="#6EE7B7" font-size="10.5" font-weight="bold">4. Uji Output</text>
+                <text x="672" y="55" text-anchor="middle" fill="#ffffff" font-size="9" font-family="monospace">Input 75 → Idx 3</text>
+                <text x="672" y="69" text-anchor="middle" fill="#D1FAE5" font-size="9" font-family="monospace">Input 95 → Tidak ada</text>
+                <text x="672" y="85" text-anchor="middle" fill="#34D399" font-size="8.5" font-weight="bold">Verifikasi Solusi</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="rounded-2xl border border-ice-300 overflow-hidden flex flex-col">
+                <div class="bg-navy-900 text-white px-4 py-2.5 flex items-center justify-between">
+                  <span class="text-xs font-bold">A. Rancangan Pseudocode Linear Search</span>
+                  <span class="text-[11px] font-mono text-ice-200">Algoritma</span>
+                </div>
+                <pre class="p-4 bg-navy-950 text-ice-200 font-mono text-xs leading-relaxed overflow-x-auto flex-1">ALGORITMA LinearSearch
+Input: data[5], nilaiCari
+
+Proses:
+  ditemukan &lt;- false
+  Untuk i dari 0 sampai 4:
+    Jika data[i] = nilaiCari:
+      ditemukan &lt;- true
+      Tampilkan posisi i
+      Hentikan perulangan
+  Jika ditemukan = false:
+    Tampilkan "Data tidak ditemukan"
+
+Output: informasi posisi data atau pesan tidak ditemukan</pre>
+              </div>
+
+              <div class="rounded-2xl border border-ice-300 overflow-hidden flex flex-col">
+                <div class="bg-navy-900 text-white px-4 py-2.5 flex items-center justify-between">
+                  <span class="text-xs font-bold">B. Implementasi Bahasa Pemrograman C</span>
+                  <button type="button" onclick="copyCCode()" id="copyCBtn" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold text-white transition">
+                    Salin Kode
+                  </button>
+                </div>
+                <pre id="cCodeBlock" class="p-4 bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed overflow-x-auto flex-1">#include &lt;stdio.h&gt;
+
+int main() {
+    int nilai[5] = {70, 85, 90, 75, 80};
+    int cari, ditemukan = 0;
+
+    printf("Masukkan nilai yang dicari: ");
+    scanf("%d", &amp;cari);
+
+    for (int i = 0; i &lt; 5; i++) {
+        if (nilai[i] == cari) {
+            printf("Data ditemukan pada indeks ke-%d\n", i);
+            ditemukan = 1;
+            break;
+        }
+    }
+
+    if (ditemukan == 0) {
+        printf("Data tidak ditemukan\n");
+    }
+
+    return 0;
+}</pre>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white/85 border border-ice-200">
+                <code class="font-mono font-bold text-navy-900">#include &lt;stdio.h&gt;</code>
+                <p class="text-slate-600 mt-1">Pustaka standar untuk fungsi input/output.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/85 border border-ice-200">
+                <code class="font-mono font-bold text-navy-900">int main()</code>
+                <p class="text-slate-600 mt-1">Fungsi utama tempat eksekusi program dimulai.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/85 border border-ice-200">
+                <code class="font-mono font-bold text-navy-900">int nilai[5]</code>
+                <p class="text-slate-600 mt-1">Array penyimpan 5 elemen bilangan bulat.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/85 border border-ice-200">
+                <code class="font-mono font-bold text-navy-900">scanf() / printf()</code>
+                <p class="text-slate-600 mt-1">Membaca input pengguna dan mencetak hasil.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/85 border border-ice-200">
+                <code class="font-mono font-bold text-navy-900">for (...)</code>
+                <p class="text-slate-600 mt-1">Perulangan memeriksa indeks 0 sampai 4.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/85 border border-ice-200">
+                <code class="font-mono font-bold text-navy-900">if (...) / break</code>
+                <p class="text-slate-600 mt-1">Membandingkan nilai dan menghentikan loop saat cocok.</p>
+              </div>
+            </div>
+
+            <!-- Simulator Uji Coba Program C Interaktif -->
+            <div class="p-5 rounded-2xl bg-navy-950 text-white border border-navy-800">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <h4 class="text-sm font-bold text-emerald-400">Simulator Pengujian Program C (Uji Kasus Input)</h4>
+                  <p class="text-xs text-ice-200">Array tersimpan: <code class="font-mono text-amber-300">{70, 85, 90, 75, 80}</code>. Coba masukkan angka <strong>75</strong> atau <strong>95</strong>!</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="cSimInput" type="number" value="75" class="w-24 px-3 py-2 rounded-xl bg-navy-900 border border-navy-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-400" />
+                  <button type="button" onclick="runCSimulator()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-xs transition">
+                    Jalankan Program ▶
+                  </button>
+                </div>
+              </div>
+              <div id="cSimTerminal" class="p-4 rounded-xl bg-black/60 font-mono text-xs text-slate-200 space-y-1.5 border border-navy-800">
+                <p class="text-slate-400">$ ./linear_search</p>
+                <p>Masukkan nilai yang dicari: <span class="text-amber-300">75</span></p>
+                <p class="text-slate-400">[Trace] i=0 (70 == 75? Salah) → i=1 (85 == 75? Salah) → i=2 (90 == 75? Salah) → i=3 (75 == 75? Benar!)</p>
+                <p class="text-emerald-400 font-bold">Output: Data ditemukan pada indeks ke-3</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="challenge-container-5"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 6: HASIL AKHIR (REKAPITULASI EVALUASI & ANALISIS) -->
+        <!-- ========================================================= -->
+        <section id="section-asesmen" class="module-section hidden tab-fade space-y-6">
+          <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white rounded-3xl p-6 sm:p-8 shadow-md border border-white/20">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-ice-200 text-xs font-bold mb-2">Rekapitulasi Pembelajaran • Hasil Akhir</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">Laporan Hasil Akhir &amp; Analisis Evaluasi Belajar</h2>
+                <p class="text-sm text-ice-100">
+                  Peserta: <strong id="finalStudentName">Peserta Didik</strong> (<span id="finalStudentClass">Fase F</span>) • Predikat: <strong id="finalRankBadge">Penjelajah Logika</strong>
+                </p>
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-right">
+                <p class="text-[11px] text-ice-200">Persentase Penyelesaian</p>
+                <p id="finalCompletionBig" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">0%</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Kartu Statistik Hasil Akhir -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-panel rounded-2xl p-5">
+              <p class="text-xs font-bold text-slate-500">Level Selesai</p>
+              <p id="finalLevelsPassedStat" class="text-2xl font-extrabold font-mono text-navy-900 mt-1">0 / 5</p>
+              <p class="text-[11px] text-slate-500 mt-1">Minimal 3/5 benar tiap level</p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5">
+              <p class="text-xs font-bold text-slate-500">Total Jawaban Benar</p>
+              <p id="finalTotalCorrectStat" class="text-2xl font-extrabold font-mono text-emerald-700 mt-1">0 Jawaban</p>
+              <p class="text-[11px] text-slate-500 mt-1">Akumulasi percobaan kuis &amp; level</p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5">
+              <p class="text-xs font-bold text-slate-500">Total Kesalahan Jawaban</p>
+              <p id="finalTotalMistakesStat" class="text-2xl font-extrabold font-mono text-rose-700 mt-1">0 Kesalahan</p>
+              <p class="text-[11px] text-slate-500 mt-1">Akumulasi seluruh level &amp; diagnostik</p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5">
+              <p class="text-xs font-bold text-slate-500">Level Perlu Perhatian</p>
+              <p id="finalHardestLevelStat" class="text-base font-extrabold text-amber-700 mt-1.5">Belum ada kesalahan</p>
+              <p id="finalHardestLevelSub" class="text-[11px] text-slate-500 mt-1">Berdasarkan jumlah salah terbanyak</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar Perkembangan & Grafik Batang Kesalahan per Level -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Grafik Kesalahan Per Level -->
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-navy-900">Diagram Jumlah Kesalahan per Level</h3>
+                <p class="text-xs text-slate-600">Visualisasi perbandingan jumlah kesalahan jawaban yang tercatat dari Level 1 hingga Level 5.</p>
+              </div>
+              <div id="finalMistakeChart" class="space-y-3.5 pt-1"></div>
+              <div id="finalFocusAdvice" class="p-4 rounded-2xl bg-ice-100/90 border border-ice-300 text-xs text-navy-900 leading-relaxed"></div>
+            </div>
+
+            <!-- Status Penyelesaian Setiap Level -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-navy-900">Status &amp; Ringkasan Tiap Level</h3>
+                <p class="text-xs text-slate-600">Perkembangan status belajar dan skor terbaik yang kamu capai.</p>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold text-navy-900">
+                  <span>Progres Keseluruhan Modul</span>
+                  <span id="finalProgressBarLabel">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-ice-100 rounded-full overflow-hidden border border-ice-200">
+                  <div id="finalProgressBarFill" class="h-full bg-gradient-to-r from-navy-900 to-navy-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div id="finalLevelBreakdownList" class="space-y-2.5 pt-1"></div>
+            </div>
+          </div>
+
+          <!-- Studi Kasus Latihan Mandiri Akhir (Tanpa Fitur Sertifikat) -->
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-ice-200 text-navy-900 text-[11px] font-bold mb-1">Latihan Penerapan Mandiri</span>
+              <h3 class="text-lg font-extrabold text-navy-900">Ceklis Rancangan Solusi Bahasa C (5 Kriteria Berpikir Komputasional)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Gunakan daftar periksa berikut untuk mengevaluasi rancangan solusi pemrograman C pada studi kasus <strong>Pengelolaan Daftar Nilai Ujian Siswa</strong> atau <strong>Sistem Pencarian Kode Buku Perpustakaan</strong>:
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/80 border border-ice-200 space-y-2.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-navy-900">Kriteria Evaluasi Rancangan Mandiri</span>
+                <span id="rubricScoreDisplay" class="text-xs font-bold px-3 py-1 rounded-full bg-ice-100 text-navy-900 border border-ice-300">
+                  Kesiapan Kriteria: 0 / 5 terpenuhi
+                </span>
+              </div>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-ice-200 cursor-pointer hover:border-navy-700 transition">
+                <input type="checkbox" onchange="updateRubricScore()" class="rubric-check mt-1 w-4 h-4 accent-navy-900" />
+                <div class="text-xs">
+                  <p class="font-bold text-navy-900">1. Analisis Masalah &amp; Dekomposisi</p>
+                  <p class="text-slate-600">Mampu mengidentifikasi input, output, serta menguraikan sub-masalah secara jelas.</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-ice-200 cursor-pointer hover:border-navy-700 transition">
+                <input type="checkbox" onchange="updateRubricScore()" class="rubric-check mt-1 w-4 h-4 accent-navy-900" />
+                <div class="text-xs">
+                  <p class="font-bold text-navy-900">2. Ketepatan Pemilihan Algoritma</p>
+                  <p class="text-slate-600">Memilih metode searching/sorting sesuai syarat data (misalnya mengurutkan data sebelum Binary Search).</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-ice-200 cursor-pointer hover:border-navy-700 transition">
+                <input type="checkbox" onchange="updateRubricScore()" class="rubric-check mt-1 w-4 h-4 accent-navy-900" />
+                <div class="text-xs">
+                  <p class="font-bold text-navy-900">3. Pertimbangan Efisiensi Algoritma</p>
+                  <p class="text-slate-600">Mampu menjelaskan alasan pemilihan algoritma berdasarkan kompleksitas waktu (Big O) dan memori.</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-ice-200 cursor-pointer hover:border-navy-700 transition">
+                <input type="checkbox" onchange="updateRubricScore()" class="rubric-check mt-1 w-4 h-4 accent-navy-900" />
+                <div class="text-xs">
+                  <p class="font-bold text-navy-900">4. Penyusunan Pseudocode Terstruktur</p>
+                  <p class="text-slate-600">Langkah penyelesaian tertulis logis dan runtut sebelum diterjemahkan ke bahasa C.</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-ice-200 cursor-pointer hover:border-navy-700 transition">
+                <input type="checkbox" onchange="updateRubricScore()" class="rubric-check mt-1 w-4 h-4 accent-navy-900" />
+                <div class="text-xs">
+                  <p class="font-bold text-navy-900">5. Implementasi Kode Program Bahasa C</p>
+                  <p class="text-slate-600">Penulisan sintaks bahasa C tepat dan menghasilkan keluaran yang sesuai pada berbagai kasus uji.</p>
+                </div>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="button" onclick="navigateTo('beranda')" class="px-5 py-2.5 rounded-xl bg-white border border-ice-300 hover:bg-ice-100 text-navy-900 text-xs font-bold transition">
+                ← Kembali ke Dashboard
+              </button>
+              <button type="button" onclick="resetStudentMistakeHistory()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition">
+                🔄 Reset Riwayat Latihan &amp; Ulangi dari Awal
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer Glassmorphism -->
+    <footer class="glass-header border-t border-ice-200 mt-12 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <div>
+          <p class="font-bold text-navy-900">Modul Digital Interaktif • Berpikir Komputasional (Fase F) — Kelompok 8 PSBA</p>
+          <p class="text-[11px] text-slate-500">Milan Utsman N. • Nazkayla Balqis S. • Rizal Latip • Safitri</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="footerTeacherBtn" type="button" onclick="handleHeaderTeacherAction()" class="px-3 py-1.5 rounded-xl border border-ice-300 bg-white/90 hover:bg-ice-200 text-navy-900 font-bold text-[11px] transition">
+            🔐 Akses Mode Guru
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div> <!-- End #appShell -->
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: NAVIGASI, AUTENTIKASI GURU & TRACKER KESALAHAN -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. KONFIGURASI PENYIMPANAN BERBASIS PENGGUNA & KREDENSIAL MODE GURU
+    const STORAGE_KEY_PREFIX = 'psba_bk_k8_user_v3_';
+    const LAST_SESSION_KEY = 'psba_bk_k8_last_session_v3';
+
+    const TEACHER_CREDENTIALS = [
+      { user: 'guru', pass: 'guru123' },
+      { user: 'guru@informatika.sch.id', pass: 'guru123' }
+    ];
+
+    let selectedAvatar = '🧑‍💻';
+    let isSidebarCollapsed = false;
+
+    const userProfile = {
+      id: '',
+      name: '',
+      studentClass: '',
+      avatar: '🧑‍💻',
+      isTeacher: false
+    };
+
+    const learningState = {
+      unlockedLevel: 1,
+      passedLevels: new Set(),
+      levelBestScores: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      // Wrong Answer Tracker & Statistik Jawaban
+      totalMistakes: 0,
+      totalCorrectAnswers: 0,
+      levelMistakes: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      diagMistakes: 0,
+      recordedWrongKeys: new Set(), // Mencegah penghitungan ganda pada pilihan salah yang sama
+      recordedCorrectKeys: new Set(),
+      diagAnswered: new Set(),
+      teacherMode: false
+    };
+
+    function getUserStorageKey(name, studentClass) {
+      const slug = `${name.trim().toLowerCase()}_${studentClass.trim().toLowerCase()}`.replace(/[^a-z0-9_]/g, '_');
+      return STORAGE_KEY_PREFIX + slug;
+    }
+
+    function selectAvatar(btnEl, emoji) {
+      selectedAvatar = emoji;
+      document.querySelectorAll('.avatar-opt').forEach(b => {
+        b.className = 'avatar-opt p-2 rounded-xl border border-ice-200 bg-white/80 hover:border-navy-700 text-center transition';
+      });
+      btnEl.className = 'avatar-opt p-2 rounded-xl border-2 border-navy-900 bg-ice-200/80 text-center transition';
+    }
+
+    function saveProgressToStorage() {
+      if (!userProfile.name || userProfile.isTeacher) return;
+      try {
+        const key = getUserStorageKey(userProfile.name, userProfile.studentClass);
+        const payload = {
+          profile: userProfile,
+          unlockedLevel: learningState.unlockedLevel,
+          passedLevels: Array.from(learningState.passedLevels),
+          levelBestScores: learningState.levelBestScores,
+          totalMistakes: learningState.totalMistakes,
+          totalCorrectAnswers: learningState.totalCorrectAnswers,
+          levelMistakes: learningState.levelMistakes,
+          diagMistakes: learningState.diagMistakes,
+          recordedWrongKeys: Array.from(learningState.recordedWrongKeys),
+          recordedCorrectKeys: Array.from(learningState.recordedCorrectKeys),
+          diagAnswered: Array.from(learningState.diagAnswered)
+        };
+        localStorage.setItem(key, JSON.stringify(payload));
+        localStorage.setItem(LAST_SESSION_KEY, key);
+      } catch (e) {}
+    }
+
+    function loadUserPayload(parsed) {
+      userProfile.name = parsed.profile.name;
+      userProfile.studentClass = parsed.profile.studentClass;
+      userProfile.avatar = parsed.profile.avatar || '🧑‍💻';
+      userProfile.isTeacher = false;
+
+      learningState.unlockedLevel = parsed.unlockedLevel || 1;
+      learningState.passedLevels = new Set(parsed.passedLevels || []);
+      learningState.levelBestScores = parsed.levelBestScores || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      learningState.totalMistakes = parsed.totalMistakes || 0;
+      learningState.totalCorrectAnswers = parsed.totalCorrectAnswers || 0;
+      learningState.levelMistakes = parsed.levelMistakes || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      learningState.diagMistakes = parsed.diagMistakes || 0;
+      learningState.recordedWrongKeys = new Set(parsed.recordedWrongKeys || []);
+      learningState.recordedCorrectKeys = new Set(parsed.recordedCorrectKeys || []);
+      learningState.diagAnswered = new Set(parsed.diagAnswered || []);
+      learningState.teacherMode = false;
+    }
+
+    function checkSavedSessionOnLoad() {
+      try {
+        const lastKey = localStorage.getItem(LAST_SESSION_KEY);
+        if (!lastKey) return;
+        const raw = localStorage.getItem(lastKey);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.profile && parsed.profile.name) {
+          const banner = document.getElementById('savedSessionBanner');
+          const txt = document.getElementById('savedSessionText');
+          banner.classList.remove('hidden');
+          txt.textContent = `Sesi tersimpan: ${parsed.profile.avatar || '🧑‍💻'} ${parsed.profile.name} (${parsed.profile.studentClass})`;
+        }
+      } catch (e) {}
+    }
+
+    function resumeSavedSession() {
+      try {
+        const lastKey = localStorage.getItem(LAST_SESSION_KEY);
+        if (!lastKey) return;
+        const raw = localStorage.getItem(lastKey);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        loadUserPayload(parsed);
+        enterAppShell();
+        showToast('👋', `Selamat datang kembali, ${userProfile.name}! Progres & catatan evaluasimu dipulihkan.`);
+      } catch (e) {}
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('loginNameInput').value.trim();
+      const classVal = document.getElementById('loginClassInput').value.trim();
+      if (!nameVal || !classVal) return;
+
+      const userKey = getUserStorageKey(nameVal, classVal);
+      try {
+        const existingRaw = localStorage.getItem(userKey);
+        if (existingRaw) {
+          const parsed = JSON.parse(existingRaw);
+          loadUserPayload(parsed);
+          enterAppShell();
+          showToast('👋', `Akun ditemukan! Melanjutkan progres belajar ${userProfile.name}.`);
+          return;
+        }
+      } catch (err) {}
+
+      // Akun peserta baru
+      userProfile.name = nameVal;
+      userProfile.studentClass = classVal;
+      userProfile.avatar = selectedAvatar;
+      userProfile.isTeacher = false;
+
+      learningState.unlockedLevel = 1;
+      learningState.passedLevels = new Set();
+      learningState.levelBestScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      learningState.totalMistakes = 0;
+      learningState.totalCorrectAnswers = 0;
+      learningState.levelMistakes = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      learningState.diagMistakes = 0;
+      learningState.recordedWrongKeys = new Set();
+      learningState.recordedCorrectKeys = new Set();
+      learningState.diagAnswered = new Set();
+      learningState.teacherMode = false;
+
+      saveProgressToStorage();
+      enterAppShell();
+      showToast('🚀', `Selamat belajar, ${userProfile.name} (${userProfile.studentClass})!`);
+    }
+
+    // 2. AUTENTIKASI LOGIN & LOGOUT MODE GURU (TERPISAH DARI PETA LEVEL)
+    function openTeacherLoginModal() {
+      if (learningState.teacherMode) {
+        showToast('👩‍🏫', 'Mode Guru sudah aktif.');
+        return;
+      }
+      document.getElementById('teacherLoginError').classList.add('hidden');
+      document.getElementById('teacherUserInput').value = '';
+      document.getElementById('teacherPassInput').value = '';
+      document.getElementById('teacherAuthModal').classList.remove('hidden');
+    }
+
+    function closeTeacherLoginModal() {
+      document.getElementById('teacherAuthModal').classList.add('hidden');
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('teacherUserInput').value.trim().toLowerCase();
+      const passVal = document.getElementById('teacherPassInput').value;
+      const errBox = document.getElementById('teacherLoginError');
+
+      const valid = TEACHER_CREDENTIALS.some(c => c.user === userVal && c.pass === passVal);
+      if (!valid) {
+        errBox.textContent = '✕ Username/email atau kata sandi Guru tidak valid. Periksa kembali kredensial Anda.';
+        errBox.classList.remove('hidden');
+        errBox.classList.add('animate-shake');
+        setTimeout(() => errBox.classList.remove('animate-shake'), 400);
+        return;
+      }
+
+      closeTeacherLoginModal();
+      learningState.teacherMode = true;
+
+      if (!userProfile.name) {
+        userProfile.name = 'Guru Informatika';
+        userProfile.studentClass = 'Akun Pengajar';
+        userProfile.avatar = '👩‍🏫';
+        userProfile.isTeacher = true;
+      }
+
+      enterAppShell();
+      showToast('👩‍🏫', 'Autentikasi berhasil! Mode Guru aktif — seluruh level dan kunci jawaban dibuka.');
+    }
+
+    function handleHeaderTeacherAction() {
+      if (learningState.teacherMode) {
+        logoutTeacherMode();
+      } else {
+        openTeacherLoginModal();
+      }
+    }
+
+    function logoutTeacherMode() {
+      learningState.teacherMode = false;
+      if (userProfile.isTeacher) {
+        // Jika masuk langsung sebagai guru tanpa akun siswa, kembalikan ke gerbang login
+        userProfile.name = '';
+        userProfile.isTeacher = false;
+        logoutToLogin();
+        showToast('🔒', 'Anda telah keluar dari akun Mode Guru.');
+        return;
+      }
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        renderLevelChallenge(lvl, false);
+      }
+      refreshAllUI();
+      showToast('🔒', 'Mode Guru dinonaktifkan. Kembali ke tampilan peserta didik.');
+    }
+
+    function enterAppShell() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+
+      document.getElementById('hudAvatar').textContent = userProfile.avatar;
+      document.getElementById('hudStudentName').textContent = userProfile.name;
+      document.getElementById('hudStudentClass').textContent = userProfile.studentClass;
+
+      document.getElementById('sideAvatar').textContent = userProfile.avatar;
+      document.getElementById('sideStudentName').textContent = userProfile.name;
+      document.getElementById('sideStudentClass').textContent = userProfile.studentClass;
+
+      document.getElementById('heroWelcomeTag').textContent = `Halo, ${userProfile.name} (${userProfile.studentClass})`;
+
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        renderLevelChallenge(lvl, false);
+      }
+      navigateTo('beranda');
+    }
+
+    function logoutToLogin() {
+      stopSearchAutoPlay();
+      stopSortAutoPlay();
+      learningState.teacherMode = false;
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      checkSavedSessionOnLoad();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. NAVIGASI COLLAPSIBLE SIDEBAR (MOBILE & DESKTOP)
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebarNav');
+      const toggleLabel = document.getElementById('sidebarToggleLabel');
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (isDesktop) {
+        isSidebarCollapsed = !isSidebarCollapsed;
+        if (isSidebarCollapsed) {
+          sidebar.classList.remove('lg:block', 'lg:w-72');
+          sidebar.classList.add('hidden');
+          if (toggleLabel) toggleLabel.textContent = 'Buka Menu';
+        } else {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('lg:block', 'lg:w-72');
+          if (toggleLabel) toggleLabel.textContent = 'Menu';
+        }
+      } else {
+        sidebar.classList.toggle('hidden');
+      }
+    }
+
+    // 4. DATA LEVEL & BANK SOAL TANTANGAN (5 SOAL PER BAB)
+    const levelMeta = [
+      { id: 1, target: 'bab1', title: 'Level 1 — Masalah & Strategi', fullTitle: 'Pengenalan Masalah Komputasi & Strategi', sub: 'Dekomposisi, Greedy, dan Pemrograman Dinamis' },
+      { id: 2, target: 'bab2', title: 'Level 2 — Searching Lanjutan', fullTitle: 'Algoritma Pencarian (Searching) Lanjutan', sub: 'Simulasi Custom Linear Search vs Binary Search' },
+      { id: 3, target: 'bab3', title: 'Level 3 — Sorting Lanjutan', fullTitle: 'Algoritma Pengurutan (Sorting) Lanjutan', sub: 'Simulasi Custom Merge Sort & Quick Sort' },
+      { id: 4, target: 'bab4', title: 'Level 4 — Efisiensi Algoritma', fullTitle: 'Analisis Efisiensi Algoritma', sub: 'Kompleksitas Waktu Big O dan Kompleksitas Ruang' },
+      { id: 5, target: 'bab5', title: 'Level 5 — Pseudocode & C', fullTitle: 'Implementasi ke Pseudocode & Bahasa C', sub: 'Transisi logika ke sintaks dan pengujian program C' }
+    ];
+
+    const levelChallenges = {
+      1: [
+        {
+          id: 'L1Q1',
+          q: '1. Sebelum menulis kode program pengelolaan nilai satu kelas, masalah dipecah menjadi input data, hitung rata-rata, cari nilai tertinggi, dan tampilkan hasil. Langkah berpikir komputasional ini disebut...',
+          options: ['Abstraksi memori', 'Dekomposisi masalah', 'Pencarian beruntun', 'Partisi pivot'],
+          answer: 1,
+          remediation: 'Ingat ilustrasi pohon di bagian A Bab 1: Dekomposisi memecah masalah utama yang kompleks menjadi sub-masalah kecil agar lebih mudah diselesaikan satu per satu.'
+        },
+        {
+          id: 'L1Q2',
+          q: '2. Dengan pecahan uang Rp5.000, Rp2.000, dan Rp1.000, bagaimana strategi Greedy membentuk nominal Rp8.000?',
+          options: ['Mengambil 8 lembar Rp1.000', 'Mengambil 4 lembar Rp2.000', 'Mengambil Rp5.000 dulu, lalu Rp2.000, lalu Rp1.000', 'Menyusun seluruh kemungkinan kombinasi secara acak'],
+          answer: 2,
+          remediation: 'Strategi Greedy selalu mengambil pilihan terbaik pada setiap langkah (pecahan terbesar yang masih muat), sehingga Rp8.000 = Rp5.000 + Rp2.000 + Rp1.000 (3 lembar).'
+        },
+        {
+          id: 'L1Q3',
+          q: '3. Jika nominal yang diminta pada simulasi Greedy adalah Rp9.000 dengan pecahan Rp5.000, Rp2.000, dan Rp1.000, berapa lembar paling sedikit yang terbentuk?',
+          options: ['2 lembar', '3 lembar', '4 lembar', '5 lembar'],
+          answer: 1,
+          remediation: 'Coba uji di Simulasi Greedy Bab 1 dengan angka 9000: ambil 1 × Rp5.000 (sisa Rp4.000), lalu ambil 2 × Rp2.000. Totalnya hanya 3 lembar!'
+        },
+        {
+          id: 'L1Q4',
+          q: '4. Mengapa pendekatan pemrograman dinamis (dynamic programming) pada deret Fibonacci menyimpan hasil suku-suku sebelumnya dalam tabel/array?',
+          options: ['Agar tidak perlu menghitung ulang sub-masalah yang sama berkali-kali', 'Karena bahasa C tidak mendukung penjumlahan biasa', 'Supaya deret berubah menjadi urutan menurun', 'Untuk menghapus dua suku pertama'],
+          answer: 0,
+          remediation: 'Pada Simulasi Fibonacci Bab 1, nilai memo[i] disimpan agar suku berikutnya cukup menjumlahkan memo[i-1] + memo[i-2] tanpa mengulang perhitungan dari awal.'
+        },
+        {
+          id: 'L1Q5',
+          q: '5. Pada deret Fibonacci yang dimulai dari 0, 1, 1, 2, 3, 5, 8, berapakah nilai suku berikutnya setelah angka 8?',
+          options: ['11', '12', '13', '15'],
+          answer: 2,
+          remediation: 'Setiap suku Fibonacci adalah jumlah dua suku sebelumnya: 5 + 8 = 13.'
+        }
+      ],
+      2: [
+        {
+          id: 'L2Q1',
+          q: '1. Manakah pernyataan yang benar mengenai syarat data pada algoritma Linear Search dan Binary Search?',
+          options: ['Keduanya wajib menggunakan data yang sudah terurut', 'Linear Search bebas (tidak harus terurut), sedangkan Binary Search wajib terurut', 'Binary Search dapat dipakai pada data acak, Linear Search wajib terurut', 'Keduanya hanya bisa digunakan pada data bertipe huruf'],
+          answer: 1,
+          remediation: 'Linear Search memeriksa satu per satu dari awal sehingga data tidak harus terurut, sedangkan Binary Search membelah area pencarian sehingga data wajib terurut.'
+        },
+        {
+          id: 'L2Q2',
+          q: '2. Pada array nilai [70, 85, 90, 75, 80], jika menggunakan Linear Search untuk mencari angka 75, berapa kali pemeriksaan elemen dilakukan?',
+          options: ['1 kali', '2 kali', '4 kali (indeks 0 sampai 3)', '5 kali'],
+          answer: 2,
+          remediation: 'Komputer memeriksa indeks 0 (70), indeks 1 (85), indeks 2 (90), lalu menemukan 75 pada indeks 3. Total ada 4 langkah pemeriksaan.'
+        },
+        {
+          id: 'L2Q3',
+          q: '3. Pada data terurut [10, 20, 30, 40, 50, 60, 70], saat mencari angka 60 dengan Binary Search, elemen pertama yang diperiksa adalah...',
+          options: ['10 (elemen paling kiri)', '40 (elemen tengah pada indeks 3)', '70 (elemen paling kanan)', '60 secara langsung'],
+          answer: 1,
+          remediation: 'Binary Search selalu mulai dari elemen tengah (mid). Pada 7 elemen (indeks 0..6), indeks tengahnya adalah 3 yaitu nilai 40.'
+        },
+        {
+          id: 'L2Q4',
+          q: '4. Setelah memeriksa elemen tengah bernilai 40 dan mengetahui bahwa angka yang dicari (60) lebih besar dari 40, apa tindakan Binary Search berikutnya?',
+          options: ['Menghentikan pencarian karena data tidak ada', 'Memeriksa bagian kiri (10, 20, 30)', 'Mengabaikan bagian kiri dan fokus ke bagian kanan (50, 60, 70)', 'Mengacak ulang seluruh isi array'],
+          answer: 2,
+          remediation: 'Karena data sudah terurut menaik dan 60 > 40, semua elemen di sebelah kiri 40 pasti lebih kecil dari 60 sehingga langsung dibuang dari pencarian.'
+        },
+        {
+          id: 'L2Q5',
+          q: '5. Perpustakaan sekolah memiliki 10.000 kode buku yang sudah tersusun urut dari kecil ke besar. Algoritma pencarian mana yang paling efisien digunakan?',
+          options: ['Linear Search karena tidak perlu membagi data', 'Binary Search karena kompleksitas waktunya O(log n)', 'Linear Search karena selalu selesai dalam 1 langkah', 'Keduanya membutuhkan jumlah langkah yang sama persis'],
+          answer: 1,
+          remediation: 'Untuk data besar yang sudah terurut, Binary Search (O(log n)) hanya butuh sekitar 14 langkah untuk 10.000 data, jauh lebih cepat daripada Linear Search (O(n)).'
+        }
+      ],
+      3: [
+        {
+          id: 'L3Q1',
+          q: '1. Pendekatan "divide and conquer" pada Merge Sort bekerja dengan cara...',
+          options: ['Memilih satu pivot lalu membuang elemen terbesar', 'Membagi data menjadi bagian-bagian kecil hingga tunggal, lalu menggabungkannya secara terurut', 'Menukar elemen pertama dan terakhir saja', 'Mencari elemen tengah tanpa mengurutkan'],
+          answer: 1,
+          remediation: 'Array [8, 3, 6, 2] dibelah terus menjadi [8], [3], [6], [2], kemudian digabung kembali sambil diurutkan menjadi [2, 3, 6, 8].'
+        },
+        {
+          id: 'L3Q2',
+          q: '2. Pada contoh array [8, 3, 6, 2], setelah tahap pembelahan selesai dan digabungkan pada tingkat pertama menjadi [3, 8] dan [2, 6], langkah terakhir Merge Sort adalah...',
+          options: ['Menggabungkan [3, 8] dan [2, 6] menjadi [2, 3, 6, 8]', 'Memilih angka 6 sebagai pivot', 'Menghapus angka 2 dan 8', 'Membagi kembali menjadi 8 bagian'],
+          answer: 0,
+          remediation: 'Dua sub-array yang sudah terurut ([3, 8] dan [2, 6]) digabungkan dengan membandingkan elemen terdepannya sehingga tersusun rapi menjadi [2, 3, 6, 8].'
+        },
+        {
+          id: 'L3Q3',
+          q: '3. Dalam algoritma Quick Sort, apa peran utama elemen yang disebut sebagai "pivot"?',
+          options: ['Sebagai penanda akhir program berhenti', 'Sebagai acuan untuk mempartisi data menjadi kelompok lebih kecil dan lebih besar darinya', 'Sebagai penyimpan hasil rata-rata array', 'Sebagai penghitung jumlah memori RAM'],
+          answer: 1,
+          remediation: 'Saat pivot = 5 dipilih pada [6, 3, 8, 2, 5], elemen lebih kecil (<5) dikumpulkan ke kiri [3, 2] dan yang lebih besar (>5) ke kanan [6, 8].'
+        },
+        {
+          id: 'L3Q4',
+          q: '4. Jika array [6, 3, 8, 2, 5] dipartisi menggunakan pivot = 5 pada Quick Sort, bagaimana susunan kelompok kiri dan kelompok kanannya sebelum diurutkan lebih lanjut?',
+          options: ['Kiri: [6, 8] dan Kanan: [3, 2]', 'Kiri: [3, 2] dan Kanan: [6, 8]', 'Kiri: [2, 3, 5] dan Kanan: [6, 8]', 'Kiri: [8] dan Kanan: [2, 3, 6]'],
+          answer: 1,
+          remediation: 'Angka yang lebih kecil dari pivot 5 adalah 3 dan 2 (kelompok kiri), sedangkan angka yang lebih besar dari 5 adalah 6 dan 8 (kelompok kanan).'
+        },
+        {
+          id: 'L3Q5',
+          q: '5. Berdasarkan tabel perbandingan Bab 3, mengapa waktu eksekusi Merge Sort disebut lebih konsisten dibandingkan Quick Sort?',
+          options: ['Merge Sort selalu memiliki kompleksitas O(n log n), sedangkan Quick Sort bisa mencapai O(n²) pada kasus terburuk', 'Quick Sort tidak bisa mengurutkan bilangan genap', 'Merge Sort tidak pernah membagi array', 'Quick Sort selalu membutuhkan 1 langkah saja'],
+          answer: 0,
+          remediation: 'Merge Sort selalu membelah array menjadi dua bagian sama besar sehingga kompleksitas waktunya stabil di O(n log n).'
+        }
+      ],
+      4: [
+        {
+          id: 'L4Q1',
+          q: '1. Notasi Big O yang menggambarkan jumlah langkah algoritma tetap konstan dan tidak terpengaruh oleh bertambahnya ukuran data (n) adalah...',
+          options: ['O(1)', 'O(n)', 'O(n log n)', 'O(n²)'],
+          answer: 0,
+          remediation: 'O(1) berarti waktu/langkah konstan (misalnya mengakses langsung elemen array pada indeks tertentu).'
+        },
+        {
+          id: 'L4Q2',
+          q: '2. Gunakan Simulator Pertumbuhan Langkah Big O di Bab 4 dengan n = 16. Berapakah jumlah langkah pada kompleksitas O(n²)?',
+          options: ['16 langkah', '64 langkah', '128 langkah', '256 langkah'],
+          answer: 3,
+          remediation: 'Untuk n = 16, O(n²) menghasilkan 16 × 16 = 256 langkah! Bandingkan dengan O(log n) yang hanya 4 langkah.'
+        },
+        {
+          id: 'L4Q3',
+          q: '3. Mengapa algoritma dengan kompleksitas O(n²) sering bermasalah ketika mengolah puluhan ribu data siswa?',
+          options: ['Karena jumlah langkah eksekusinya melonjak secara kuadratik sehingga program menjadi sangat lambat', 'Karena bahasa C melarang angka di atas 100', 'Karena O(n²) membutuhkan lebih sedikit langkah daripada O(1)', 'Karena data otomatis terhapus saat n > 1000'],
+          answer: 0,
+          remediation: 'Saat n membesar, pertumbuhan kuadratik (n²) melonjak sangat tajam dibanding O(n log n) atau O(n).'
+        },
+        {
+          id: 'L4Q4',
+          q: '4. Apa yang dimaksud dengan kompleksitas ruang (space complexity) dalam analisis efisiensi algoritma?',
+          options: ['Ukuran kapasitas harddisk komputer', 'Banyaknya ruang memori tambahan yang dibutuhkan algoritma selama proses berjalan', 'Jarak spasi antar baris kode dalam program C', 'Waktu tunggu pengguna saat mengetik input'],
+          answer: 1,
+          remediation: 'Kompleksitas ruang mengukur memori tambahan yang dipakai algoritma saat berjalan, misalnya array bantu pada Merge Sort.'
+        },
+        {
+          id: 'L4Q5',
+          q: '5. Seorang siswa membuat program yang menghasilkan jawaban benar untuk 10 data, tetapi macet saat menguji 50.000 data karena memakai pencarian berulang bersarang. Pelajaran utama dari Bab 4 adalah...',
+          options: ['Program yang benar saja belum cukup; efisiensi waktu dan ruang sangat menentukan skalabilitas solusi', 'Program cukup diuji pada 5 data saja', 'Efisiensi algoritma hanya penting untuk desain grafis', 'Semua algoritma memiliki kecepatan yang sama'],
+          answer: 0,
+          remediation: 'Algoritma yang baik tidak hanya menghasilkan output benar, tetapi juga hemat waktu eksekusi dan memori ketika skala data membesar.'
+        }
+      ],
+      5: [
+        {
+          id: 'L5Q1',
+          q: '1. Fungsi utama baris #include <stdio.h> pada bagian paling atas kode program bahasa C adalah...',
+          options: ['Mengurutkan isi array secara otomatis', 'Menyertakan pustaka standar untuk fungsi input/output seperti printf() dan scanf()', 'Menghapus variabel yang tidak terpakai', 'Mengubah kode C menjadi pseudocode'],
+          answer: 1,
+          remediation: '#include <stdio.h> diperlukan agar program dapat mengenali perintah printf() dan scanf().'
+        },
+        {
+          id: 'L5Q2',
+          q: '2. Pada deklarasi int nilai[5] = {70, 85, 90, 75, 80}; dalam bahasa C, elemen ke-5 (angka 80) diakses menggunakan indeks...',
+          options: ['nilai[5]', 'nilai[4]', 'nilai[1]', 'nilai[0]'],
+          answer: 1,
+          remediation: 'Indeks array dalam bahasa C selalu dimulai dari 0. Jadi 5 elemen menempati indeks 0, 1, 2, 3, dan 4 (nilai[4] = 80).'
+        },
+        {
+          id: 'L5Q3',
+          q: '3. Dalam kode Linear Search bahasa C pada Bab 5, mengapa variabel penanda ditemukan diberi nilai awal 0, lalu diubah menjadi 1 saat nilai[i] == cari?',
+          options: ['Untuk menghitung jumlah seluruh elemen array', 'Sebagai penanda (flag) apakah data berhasil ditemukan selama perulangan berlangsung', 'Untuk menghentikan program sebelum perulangan dimulai', 'Untuk mengganti nilai di dalam array menjadi 1'],
+          answer: 1,
+          remediation: 'Variabel ditemukan bertindak sebagai flag logika: jika setelah loop selesai nilainya masih 0, program tahu bahwa data tidak ada.'
+        },
+        {
+          id: 'L5Q4',
+          q: '4. Uji coba di Simulator Terminal Bahasa C Bab 5: jika pengguna memasukkan angka 95 pada array {70, 85, 90, 75, 80}, keluaran apa yang tampil?',
+          options: ['Data ditemukan pada indeks ke-4', 'Data ditemukan pada indeks ke-5', 'Data tidak ditemukan', 'Program mengalami error'],
+          answer: 2,
+          remediation: 'Karena 95 tidak cocok dengan elemen indeks 0 sampai 4, variabel ditemukan tetap 0 sehingga mencetak "Data tidak ditemukan".'
+        },
+        {
+          id: 'L5Q5',
+          q: '5. Mengapa menyusun pseudocode terlebih dahulu sangat membantu sebelum menulis kode bahasa C?',
+          options: ['Membantu merancang alur logika penyelesaian secara terstruktur tanpa terbebani aturan titik koma atau tipe data C', 'Pseudocode dapat langsung dijalankan oleh sistem operasi tanpa compiler', 'Pseudocode otomatis memperbaiki bug sintaks', 'Bahasa C mewajibkan file pseudocode di folder yang sama'],
+          answer: 0,
+          remediation: 'Pseudocode menjembatani logika manusia dengan bahasa pemrograman C yang memiliki aturan sintaks dan tipe data ketat.'
+        }
+      ]
+    };
+
+    const activeLevelQuestions = {};
+
+    // Fungsi pencatat kesalahan jawaban terpusat (Anti Duplikasi & Per-User)
+    function recordAnswerOutcome({ isCorrect, uniqueAttemptKey, levelNum = null }) {
+      if (learningState.teacherMode) return false; // Mode Guru tidak merusak statistik peserta
+
+      if (isCorrect) {
+        if (!learningState.recordedCorrectKeys.has(uniqueAttemptKey)) {
+          learningState.recordedCorrectKeys.add(uniqueAttemptKey);
+          learningState.totalCorrectAnswers += 1;
+          saveProgressToStorage();
+        }
+        return false;
+      } else {
+        // Hanya hitung sebagai kesalahan baru jika pilihan salah ini belum pernah dicatat sebelumnya
+        if (!learningState.recordedWrongKeys.has(uniqueAttemptKey)) {
+          learningState.recordedWrongKeys.add(uniqueAttemptKey);
+          learningState.totalMistakes += 1;
+          if (levelNum && learningState.levelMistakes[levelNum] !== undefined) {
+            learningState.levelMistakes[levelNum] += 1;
+          } else {
+            learningState.diagMistakes += 1;
+          }
+          saveProgressToStorage();
+
+          // Animasi highlight pada indikator kesalahan di header
+          const pill = document.getElementById('hudMistakePill');
+          if (pill) {
+            pill.classList.add('animate-shake', 'ring-2', 'ring-rose-400');
+            setTimeout(() => pill.classList.remove('animate-shake', 'ring-2', 'ring-rose-400'), 500);
+          }
+          return true;
+        }
+        return false;
+      }
+    }
+
+    function showToast(icon, msg) {
+      const toast = document.getElementById('gamifyToast');
+      document.getElementById('gamifyToastIcon').textContent = icon;
+      document.getElementById('gamifyToastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function getRankTitle(passedCount) {
+      if (learningState.teacherMode) return 'Mode Guru';
+      if (passedCount === 0) return 'Penjelajah Logika';
+      if (passedCount === 1) return 'Perancang Strategi';
+      if (passedCount === 2) return 'Pencari Cepat';
+      if (passedCount === 3) return 'Arsitek Urutan';
+      if (passedCount === 4) return 'Analis Efisiensi';
+      return 'Master Algoritma C';
+    }
+
+    function isSectionAccessible(sectionId) {
+      if (learningState.teacherMode) return true;
+      if (sectionId === 'beranda') return true;
+      if (sectionId.startsWith('bab')) {
+        const lvl = parseInt(sectionId.replace('bab', ''), 10);
+        return lvl <= learningState.unlockedLevel;
+      }
+      if (sectionId === 'asesmen') {
+        return learningState.passedLevels.has(5);
+      }
+      return true;
+    }
+
+    function continueLearning() {
+      if (learningState.passedLevels.has(5)) {
+        navigateTo('asesmen');
+      } else {
+        navigateTo(`bab${learningState.unlockedLevel}`);
+      }
+    }
+
+    function refreshAllUI(activeId = currentSectionId) {
+      const passedCount = learningState.passedLevels.size;
+      const rank = getRankTitle(passedCount);
+      const pct = Math.round((passedCount / 5) * 100);
+
+      const currentLvlDisplay = learningState.teacherMode
+        ? 'Mode Guru'
+        : passedCount === 5
+        ? 'Lulus 5/5'
+        : `Level ${learningState.unlockedLevel}`;
+
+      // 1. Update Header HUD
+      document.getElementById('hudLevelBadge').textContent = currentLvlDisplay;
+      document.getElementById('hudRankTitle').textContent = `• ${rank}`;
+      document.getElementById('hudMistakeCount').textContent = `${learningState.totalMistakes} Salah`;
+      document.getElementById('hudStarsText').textContent = `${passedCount}/5`;
+
+      const headerTeacherBtnText = document.getElementById('headerTeacherBtnText');
+      const footerTeacherBtn = document.getElementById('footerTeacherBtn');
+      const teacherBanner = document.getElementById('teacherActiveBanner');
+
+      if (learningState.teacherMode) {
+        if (headerTeacherBtnText) headerTeacherBtnText.textContent = 'Logout Guru';
+        if (footerTeacherBtn) footerTeacherBtn.textContent = '👩‍🏫 Mode Guru Aktif (Klik Logout)';
+        if (teacherBanner) teacherBanner.classList.remove('hidden');
+      } else {
+        if (headerTeacherBtnText) headerTeacherBtnText.textContent = 'Mode Guru';
+        if (footerTeacherBtn) footerTeacherBtn.textContent = '🔐 Login Mode Guru';
+        if (teacherBanner) teacherBanner.classList.add('hidden');
+      }
+
+      // 2. Update Sidebar Progress & Mistake Badge
+      document.getElementById('progressText').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('sidebarMistakeBadge').textContent = `${learningState.totalMistakes} Salah`;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const target = btn.getAttribute('data-target');
+        const badge = btn.querySelector('.check-badge');
+        const accessible = isSectionAccessible(target);
+
+        let isPassed = false;
+        if (target.startsWith('bab')) {
+          const lvl = parseInt(target.replace('bab', ''), 10);
+          isPassed = learningState.passedLevels.has(lvl);
+        } else if (target === 'asesmen') {
+          isPassed = learningState.passedLevels.has(5);
+        }
+
+        if (target === activeId) {
+          btn.className = 'nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition bg-navy-900 text-white shadow-xs';
+          badge.textContent = isPassed ? '🏅' : '●';
+          badge.className = 'check-badge text-xs text-white';
+        } else if (!accessible) {
+          btn.className = 'nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 bg-white/40 hover:bg-white/70 flex items-center justify-between transition cursor-pointer';
+          badge.textContent = '🔒';
+          badge.className = 'check-badge text-xs';
+        } else {
+          btn.className = 'nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-navy-900 hover:bg-ice-100 flex items-center justify-between transition';
+          if (isPassed) {
+            badge.textContent = '🏅 Selesai';
+            badge.className = 'check-badge text-[11px] font-bold text-emerald-700';
+          } else {
+            badge.textContent = '🔓';
+            badge.className = 'check-badge text-xs text-navy-700';
+          }
+        }
+      });
+
+      // 3. Update Dashboard Cards & Hero Button
+      const activeMeta = levelMeta.find(m => m.id === learningState.unlockedLevel) || levelMeta[4];
+      document.getElementById('dashCurrentLevelText').textContent = passedCount === 5
+        ? 'Semua Level Selesai (Hasil Akhir)'
+        : activeMeta.title;
+      document.getElementById('dashCompletedText').textContent = `${passedCount} dari 5 Level (${pct}%)`;
+      document.getElementById('dashMistakeText').textContent = `${learningState.totalMistakes} Kesalahan Tercatat`;
+      document.getElementById('dashRankText').textContent = rank;
+
+      const heroBtn = document.getElementById('heroContinueBtn');
+      if (heroBtn) {
+        heroBtn.textContent = passedCount === 5
+          ? 'Lihat Laporan Hasil Akhir →'
+          : `Lanjutkan ke Level ${learningState.unlockedLevel} →`;
+      }
+
+      // 4. Update Status Badge Tiap Bab
+      for (let i = 1; i <= 5; i++) {
+        const stBadge = document.getElementById(`status-badge-${i}`);
+        if (!stBadge) continue;
+        if (learningState.passedLevels.has(i)) {
+          stBadge.textContent = `🏅 Selesai (Skor Terbaik: ${learningState.levelBestScores[i]}/5 • ${learningState.levelMistakes[i]} Salah)`;
+          stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (learningState.teacherMode) {
+          stBadge.textContent = '👩‍🏫 Mode Guru (Terbuka & Kunci Ditampilkan)';
+          stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-navy-900 text-white';
+        } else {
+          stBadge.textContent = `Dalam Proses (Minimal 3/5 Benar • ${learningState.levelMistakes[i]} Salah)`;
+          stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-ice-200 text-navy-900';
+        }
+      }
+
+      // 5. Render Peta Perjalanan Belajar di Dashboard
+      const grid = document.getElementById('levelMapGrid');
+      if (grid) {
+        const cardsHtml = levelMeta.map(m => {
+          const unlocked = isSectionAccessible(m.target);
+          const passed = learningState.passedLevels.has(m.id);
+          const best = learningState.levelBestScores[m.id];
+          const mistakes = learningState.levelMistakes[m.id];
+          const isCurrent = !passed && unlocked && m.id === learningState.unlockedLevel;
+
+          return `
+            <div onclick="navigateTo('${m.target}')" class="cursor-pointer group p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
+              passed
+                ? 'border-emerald-300 bg-emerald-50/70 hover:shadow-md hover:-translate-y-0.5'
+                : isCurrent
+                ? 'border-navy-900 bg-white/95 shadow-sm hover:shadow-md hover:-translate-y-0.5'
+                : unlocked
+                ? 'border-ice-300 bg-white/85 hover:border-navy-700 hover:shadow-md'
+                : 'border-ice-200 bg-white/45 opacity-80 hover:opacity-95'
+            }">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-block px-2.5 py-1 rounded-lg ${passed ? 'bg-emerald-600 text-white' : unlocked ? 'bg-navy-900 text-white' : 'bg-slate-200 text-slate-600'} text-xs font-bold">
+                    Level ${m.id}
+                  </span>
+                  <span class="text-xs font-bold ${passed ? 'text-emerald-700' : isCurrent ? 'text-navy-900' : unlocked ? 'text-navy-700' : 'text-slate-500'}">
+                    ${passed ? `🏅 Selesai (${best}/5)` : isCurrent ? '▶ Sedang Dikerjakan' : unlocked ? '🔓 Terbuka' : '🔒 Terkunci'}
+                  </span>
+                </div>
+                <h4 class="font-extrabold text-navy-900 text-sm mb-1">${m.fullTitle}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">${m.sub}</p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-ice-200 flex items-center justify-between text-[11px] font-semibold">
+                <span class="${mistakes > 0 ? 'text-rose-700 font-bold' : 'text-slate-500'}">Kesalahan: ${mistakes}</span>
+                <span class="${unlocked ? 'text-navy-900 font-bold group-hover:translate-x-0.5 transition' : 'text-slate-400'}">
+                  ${unlocked ? 'Buka Level →' : `Selesaikan Level ${m.id - 1}`}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const finalUnlocked = isSectionAccessible('asesmen');
+        const finalCard = `
+          <div onclick="navigateTo('asesmen')" class="cursor-pointer group p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
+            finalUnlocked
+              ? 'border-navy-900 bg-ice-200/70 hover:shadow-md hover:-translate-y-0.5'
+              : 'border-ice-200 bg-white/45 opacity-80'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-block px-2.5 py-1 rounded-lg ${finalUnlocked ? 'bg-navy-900 text-white' : 'bg-slate-200 text-slate-600'} text-xs font-bold">Tahap 7</span>
+                <span class="text-xs font-bold ${finalUnlocked ? 'text-navy-900' : 'text-slate-500'}">
+                  ${finalUnlocked ? '📊 Terbuka' : '🔒 Terkunci'}
+                </span>
+              </div>
+              <h4 class="font-extrabold text-navy-900 text-sm mb-1">Hasil Akhir Pembelajaran</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Rekapitulasi progres belajar, grafik kesalahan per level, dan analisis evaluasi diri.</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-ice-200 flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-slate-500">Syarat: Lulus Level 1–5</span>
+              <span class="${finalUnlocked ? 'text-navy-900 font-bold' : 'text-slate-400'}">
+                ${finalUnlocked ? 'Lihat Hasil Akhir →' : 'Selesaikan Level 5'}
+              </span>
+            </div>
+          </div>
+        `;
+
+        grid.innerHTML = cardsHtml + finalCard;
+      }
+
+      // 6. Perbarui Data Halaman Hasil Akhir
+      renderFinalResultsPage();
+    }
+
+    // 5. RENDER HALAMAN HASIL AKHIR (DATA REAL-TIME PENGGUNA)
+    function renderFinalResultsPage() {
+      const passedCount = learningState.passedLevels.size;
+      const pct = Math.round((passedCount / 5) * 100);
+      const rank = getRankTitle(passedCount);
+
+      document.getElementById('finalStudentName').textContent = userProfile.name || 'Peserta Didik';
+      document.getElementById('finalStudentClass').textContent = userProfile.studentClass || 'Fase F';
+      document.getElementById('finalRankBadge').textContent = rank;
+      document.getElementById('finalCompletionBig').textContent = `${pct}%`;
+
+      document.getElementById('finalLevelsPassedStat').textContent = `${passedCount} / 5 Level`;
+      document.getElementById('finalTotalCorrectStat').textContent = `${learningState.totalCorrectAnswers} Benar`;
+      document.getElementById('finalTotalMistakesStat').textContent = `${learningState.totalMistakes} Kesalahan`;
+
+      document.getElementById('finalProgressBarLabel').textContent = `${pct}%`;
+      document.getElementById('finalProgressBarFill').style.width = `${pct}%`;
+
+      // Identifikasi Level dengan Kesalahan Terbanyak
+      let maxMistakeVal = 0;
+      let hardestLevels = [];
+      for (let i = 1; i <= 5; i++) {
+        const m = learningState.levelMistakes[i] || 0;
+        if (m > maxMistakeVal) {
+          maxMistakeVal = m;
+          hardestLevels = [`Level ${i}`];
+        } else if (m === maxMistakeVal && m > 0) {
+          hardestLevels.push(`Level ${i}`);
+        }
+      }
+
+      const hardestStat = document.getElementById('finalHardestLevelStat');
+      const hardestSub = document.getElementById('finalHardestLevelSub');
+      const adviceBox = document.getElementById('finalFocusAdvice');
+
+      if (maxMistakeVal === 0) {
+        hardestStat.textContent = '0 Kesalahan (Sempurna!)';
+        hardestStat.className = 'text-base font-extrabold text-emerald-700 mt-1.5';
+        hardestSub.textContent = 'Tidak ada kesalahan pada Level 1–5';
+        adviceBox.innerHTML = `<strong>Evaluasi Sangat Baik:</strong> Kamu menyelesaikan materi tanpa kesalahan jawaban yang tercatat. Pertahankan ketelitianmu dalam menganalisis algoritma!`;
+      } else {
+        hardestStat.textContent = `${hardestLevels.join(', ')} (${maxMistakeVal} Salah)`;
+        hardestStat.className = 'text-base font-extrabold text-rose-700 mt-1.5';
+        hardestSub.textContent = 'Jumlah kesalahan terbanyak';
+        adviceBox.innerHTML = `<strong>Rekomendasi Evaluasi:</strong> Kesalahan terbanyak terjadi pada <strong>${hardestLevels.join(' dan ')}</strong> (${maxMistakeVal} kali). Disarankan meninjau kembali simulasi dan pembahasan pada level tersebut untuk memperkuat pemahaman konsep.`;
+      }
+
+      // Diagram Batang Kesalahan per Level
+      const chartContainer = document.getElementById('finalMistakeChart');
+      const maxScale = Math.max(5, maxMistakeVal);
+      chartContainer.innerHTML = levelMeta.map(m => {
+        const count = learningState.levelMistakes[m.id] || 0;
+        const barWidth = Math.round((count / maxScale) * 100);
+        const isHighest = count > 0 && count === maxMistakeVal;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-navy-900">${m.title}</span>
+              <span class="font-mono font-extrabold ${isHighest ? 'text-rose-700' : 'text-slate-600'}">
+                ${count} kesalahan ${isHighest ? '(Terbanyak)' : ''}
+              </span>
+            </div>
+            <div class="w-full h-3 bg-ice-100 rounded-full overflow-hidden border border-ice-200">
+              <div class="h-full rounded-full transition-all duration-500 ${isHighest ? 'bg-rose-600' : count > 0 ? 'bg-navy-700' : 'bg-emerald-500'}" style="width: ${count === 0 ? 4 : barWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('') + (learningState.diagMistakes > 0 ? `
+        <div class="pt-2 border-t border-ice-200 flex items-center justify-between text-xs text-slate-600">
+          <span>Kesalahan pada Asesmen Diagnostik Awal:</span>
+          <span class="font-mono font-bold text-rose-700">${learningState.diagMistakes} kesalahan</span>
+        </div>
+      ` : '');
+
+      // Daftar Status Tiap Level
+      const breakdownList = document.getElementById('finalLevelBreakdownList');
+      breakdownList.innerHTML = levelMeta.map(m => {
+        const passed = learningState.passedLevels.has(m.id);
+        const best = learningState.levelBestScores[m.id];
+        const mistakes = learningState.levelMistakes[m.id];
+        return `
+          <div class="p-3 rounded-xl bg-white/85 border border-ice-200 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <p class="font-bold text-navy-900 truncate">${m.title}</p>
+              <p class="text-[11px] text-slate-500">Skor Terbaik: ${best}/5 • Kesalahan: ${mistakes}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold text-[11px] shrink-0 ${
+              passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              ${passed ? 'Selesai ✓' : 'Dalam Proses'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetStudentMistakeHistory() {
+      if (learningState.teacherMode) {
+        showToast('ℹ️', 'Nonaktifkan Mode Guru terlebih dahulu untuk mereset progres peserta.');
+        return;
+      }
+      learningState.unlockedLevel = 1;
+      learningState.passedLevels = new Set();
+      learningState.levelBestScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      learningState.totalMistakes = 0;
+      learningState.totalCorrectAnswers = 0;
+      learningState.levelMistakes = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      learningState.diagMistakes = 0;
+      learningState.recordedWrongKeys = new Set();
+      learningState.recordedCorrectKeys = new Set();
+      learningState.diagAnswered = new Set();
+
+      saveProgressToStorage();
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        renderLevelChallenge(lvl, false);
+      }
+      navigateTo('beranda');
+      showToast('🔄', 'Riwayat progres dan catatan kesalahan berhasil direset.');
+    }
+
+    let currentSectionId = 'beranda';
+
+    function navigateTo(sectionId) {
+      if (!isSectionAccessible(sectionId)) {
+        if (sectionId === 'asesmen') {
+          showToast('🔒', 'Selesaikan Level 5 (minimal 3/5 benar) untuk membuka halaman Hasil Akhir!');
+        } else {
+          const targetLvl = parseInt(sectionId.replace('bab', ''), 10);
+          showToast('🔒', `Level ${targetLvl} masih terkunci! Selesaikan Tantangan Level ${targetLvl - 1} (minimal 3/5 benar) terlebih dahulu.`);
+        }
+        return;
+      }
+
+      currentSectionId = sectionId;
+      document.querySelectorAll('.module-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const targetEl = document.getElementById('section-' + sectionId);
+      if (targetEl) {
+        targetEl.classList.remove('hidden');
+      }
+
+      refreshAllUI(sectionId);
+
+      const sidebar = document.getElementById('sidebarNav');
+      if (window.innerWidth < 1024) {
+        sidebar.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 6. ASESMEN DIAGNOSTIK AWAL DENGAN PENCATATAN KESALAHAN
+    function checkDiag(num, isCorrect, btnEl) {
+      document.querySelectorAll('.diag-btn-' + num).forEach(b => {
+        b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-400', 'text-rose-900', 'animate-shake', 'animate-pop');
+      });
+      const fb = document.getElementById('diag-feedback-' + num);
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'animate-pop');
+        fb.className = 'text-xs mt-2 font-semibold text-emerald-700';
+        recordAnswerOutcome({
+          isCorrect: true,
+          uniqueAttemptKey: `DIAG_Q${num}_CORRECT`,
+          levelNum: null
+        });
+        learningState.diagAnswered.add(num);
+        saveProgressToStorage();
+        refreshAllUI();
+        fb.textContent = '✓ Tepat sekali! Konsep dasar ini akan kamu perdalam pada level pembelajaran.';
+      } else {
+        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900', 'animate-shake');
+        fb.className = 'text-xs mt-2 font-semibold text-rose-700';
+        const isNewMistake = recordAnswerOutcome({
+          isCorrect: false,
+          uniqueAttemptKey: `DIAG_Q${num}_WRONG`,
+          levelNum: null
+        });
+        refreshAllUI();
+        fb.textContent = `✕ Kurang tepat${isNewMistake ? ' (Tercatat sebagai 1 kesalahan evaluasi)' : ''}. Petunjuk: Pertimbangkan cara yang mempersempit langkah atau menjaga alur logika tetap terstruktur.`;
+      }
+    }
+
+    // 7. SIMULASI BAB 1: GREEDY & FIBONACCI DP
+    function runGreedySim() {
+      let amount = parseInt(document.getElementById('greedyInput').value, 10);
+      const out = document.getElementById('greedyResult');
+      if (isNaN(amount) || amount < 1000 || amount % 1000 !== 0) {
+        out.innerHTML = '<p class="text-rose-600 font-semibold text-xs">Masukkan nominal kelipatan Rp1.000 (minimal Rp1.000).</p>';
+        return;
+      }
+
+      const coins = [5000, 2000, 1000];
+      let sisa = amount;
+      let steps = [];
+      let totalLembar = 0;
+
+      coins.forEach(c => {
+        const count = Math.floor(sisa / c);
+        if (count > 0) {
+          steps.push(`<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-ice-200 text-navy-900 font-mono text-xs font-bold">${count} × Rp${c.toLocaleString('id-ID')}</span>`);
+          totalLembar += count;
+          sisa = sisa % c;
+        }
+      });
+
+      out.innerHTML = `
+        <p class="text-xs text-slate-600 mb-2">Target nominal <strong>Rp${amount.toLocaleString('id-ID')}</strong> dipenuhi dengan memilih pecahan terbesar terlebih dahulu:</p>
+        <div class="flex flex-wrap gap-2 mb-2">${steps.join(' + ')}</div>
+        <p class="text-xs font-bold text-emerald-700">Total kombinasi paling sedikit: ${totalLembar} lembar uang.</p>
+      `;
+    }
+
+    function runFiboSim() {
+      let n = parseInt(document.getElementById('fiboInput').value, 10);
+      if (isNaN(n) || n < 3) n = 3;
+      if (n > 12) n = 12;
+
+      const dp = [0, 1];
+      for (let i = 2; i < n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+      }
+
+      let cells = dp.map((val, idx) => `
+        <div class="min-w-[64px] p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-[10px] font-mono text-emerald-700">memo[${idx}]</div>
+          <div class="text-sm font-extrabold font-mono text-slate-900 mt-0.5">${val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('fiboResult').innerHTML = `
+        <p class="text-xs text-slate-600 mb-2.5">Setiap hasil suku disimpan ke array <code class="font-mono">memo[]</code> sehingga suku ke-${n - 1} cukup menjumlahkan <code class="font-mono">memo[${n - 2}] (${dp[n - 2]}) + memo[${n - 3}] (${dp[n - 3]}) = ${dp[n - 1]}</code> tanpa mengulang perhitungan dari awal.</p>
+        <div class="flex items-center gap-2 pb-1">${cells}</div>
+      `;
+    }
+
+    // 8. SIMULASI BAB 2: CUSTOM & SIDE-BY-SIDE LINEAR VS BINARY SEARCH
+    const searchSimState = {
+      array: [10, 20, 30, 40, 50, 60, 70],
+      target: 60,
+      step: 0,
+      linearTrace: [],
+      binaryTrace: [],
+      autoTimer: null
+    };
+
+    function buildSearchTraces(arr, target) {
+      const lTrace = [];
+      for (let i = 0; i < arr.length; i++) {
+        const found = arr[i] === target;
+        lTrace.push({
+          idx: i,
+          val: arr[i],
+          found,
+          done: found || i === arr.length - 1
+        });
+        if (found) break;
+      }
+
+      const bTrace = [];
+      let low = 0;
+      let high = arr.length - 1;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        const val = arr[mid];
+        const found = val === target;
+        bTrace.push({
+          low,
+          mid,
+          high,
+          val,
+          found,
+          direction: found ? 'found' : target > val ? 'right' : 'left'
+        });
+        if (found) break;
+        if (target > val) {
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+      if (bTrace.length === 0 || !bTrace[bTrace.length - 1].found) {
+        bTrace.push({
+          low,
+          mid: -1,
+          high,
+          val: null,
+          found: false,
+          direction: 'not_found'
+        });
+      }
+
+      searchSimState.linearTrace = lTrace;
+      searchSimState.binaryTrace = bTrace;
+    }
+
+    function applyCustomSearchData() {
+      stopSearchAutoPlay();
+      const rawStr = document.getElementById('searchCustomArray').value;
+      const targetVal = parseInt(document.getElementById('searchCustomTarget').value, 10);
+      const notice = document.getElementById('searchInputNotice');
+
+      let nums = rawStr
+        .split(',')
+        .map(s => parseInt(s.trim(), 10))
+        .filter(n => !isNaN(n));
+
+      if (nums.length < 4 || nums.length > 10) {
+        notice.textContent = '⚠️ Masukkan antara 4 sampai 10 angka bulat yang dipisahkan koma (contoh: 12, 25, 34, 48, 55, 70).';
+        notice.classList.remove('hidden');
+        return;
+      }
+      if (isNaN(targetVal)) {
+        notice.textContent = '⚠️ Masukkan angka target yang valid untuk dicari.';
+        notice.classList.remove('hidden');
+        return;
+      }
+
+      const isSorted = nums.every((val, i, a) => i === 0 || a[i - 1] <= val);
+      if (!isSorted) {
+        nums.sort((a, b) => a - b);
+        document.getElementById('searchCustomArray').value = nums.join(', ');
+        notice.textContent = 'ℹ️ Data otomatis diurutkan menaik agar Binary Search dapat bekerja dan dibandingkan secara adil dengan Linear Search.';
+        notice.classList.remove('hidden');
+      } else {
+        notice.classList.add('hidden');
+      }
+
+      searchSimState.array = nums;
+      searchSimState.target = targetVal;
+      searchSimState.step = 0;
+      buildSearchTraces(nums, targetVal);
+      renderBothSearchSim();
+    }
+
+    function randomizeSearchData() {
+      const len = 7;
+      const set = new Set();
+      while (set.size < len) {
+        set.add(Math.floor(Math.random() * 85) + 10);
+      }
+      const sorted = Array.from(set).sort((a, b) => a - b);
+      const target = Math.random() < 0.8 ? sorted[Math.floor(Math.random() * sorted.length)] : 99;
+      document.getElementById('searchCustomArray').value = sorted.join(', ');
+      document.getElementById('searchCustomTarget').value = target;
+      applyCustomSearchData();
+    }
+
+    function setSearchPreset() {
+      document.getElementById('searchCustomArray').value = '10, 20, 30, 40, 50, 60, 70';
+      document.getElementById('searchCustomTarget').value = '60';
+      applyCustomSearchData();
+    }
+
+    function getMaxSearchStep() {
+      return Math.max(searchSimState.linearTrace.length, searchSimState.binaryTrace.length);
+    }
+
+    function nextSearchStep() {
+      const maxS = getMaxSearchStep();
+      if (searchSimState.step < maxS) {
+        searchSimState.step++;
+        renderBothSearchSim();
+      } else {
+        stopSearchAutoPlay();
+      }
+    }
+
+    function prevSearchStep() {
+      stopSearchAutoPlay();
+      if (searchSimState.step > 0) {
+        searchSimState.step--;
+        renderBothSearchSim();
+      }
+    }
+
+    function resetSearchSim() {
+      stopSearchAutoPlay();
+      searchSimState.step = 0;
+      renderBothSearchSim();
+    }
+
+    function toggleSearchAutoPlay() {
+      const btn = document.getElementById('searchAutoPlayBtn');
+      if (searchSimState.autoTimer) {
+        stopSearchAutoPlay();
+        return;
+      }
+      if (searchSimState.step >= getMaxSearchStep()) {
+        searchSimState.step = 0;
+        renderBothSearchSim();
+      }
+      btn.textContent = '⏸ Jeda Otomatis';
+      btn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition';
+      searchSimState.autoTimer = setInterval(() => {
+        if (searchSimState.step < getMaxSearchStep()) {
+          nextSearchStep();
+        } else {
+          stopSearchAutoPlay();
+        }
+      }, 1100);
+    }
+
+    function stopSearchAutoPlay() {
+      if (searchSimState.autoTimer) {
+        clearInterval(searchSimState.autoTimer);
+        searchSimState.autoTimer = null;
+      }
+      const btn = document.getElementById('searchAutoPlayBtn');
+      if (btn) {
+        btn.textContent = '⏵ Putar Otomatis';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition';
+      }
+    }
+
+    function renderBothSearchSim() {
+      const { array, target, step, linearTrace, binaryTrace } = searchSimState;
+      const maxS = getMaxSearchStep();
+
+      document.getElementById('searchStepCounter').textContent = step;
+      document.getElementById('searchMaxStepCounter').textContent = maxS;
+
+      const lStepIdx = Math.min(step, linearTrace.length) - 1;
+      const lCurrent = lStepIdx >= 0 ? linearTrace[lStepIdx] : null;
+      document.getElementById('linearStepBadge').textContent = `Langkah: ${Math.max(0, lStepIdx + 1)} / ${linearTrace.length}`;
+
+      document.getElementById('linearVisualArray').innerHTML = array.map((val, idx) => {
+        let style = 'bg-white border-ice-300 text-slate-800';
+        let tag = `Idx ${idx}`;
+        if (lCurrent) {
+          if (idx < lCurrent.idx) {
+            style = 'bg-ice-100 border-ice-200 text-slate-400';
+            tag = 'Lewat';
+          } else if (idx === lCurrent.idx) {
+            if (lCurrent.found) {
+              style = 'bg-emerald-500 border-emerald-600 text-white scale-105 shadow-md active-step-card';
+              tag = 'Ketemu!';
+            } else {
+              style = 'bg-amber-400 border-amber-500 text-slate-950 scale-105 active-step-card';
+              tag = 'Cek';
+            }
+          }
+        }
+        return `
+          <div class="w-12 sm:w-14 p-2 rounded-xl border-2 text-center transition-all ${style}">
+            <div class="text-[9px] font-bold uppercase">${tag}</div>
+            <div class="text-sm sm:text-base font-extrabold font-mono mt-0.5">${val}</div>
+          </div>
+        `;
+      }).join('');
+
+      const lStatus = document.getElementById('linearVisualStatus');
+      if (!lCurrent) {
+        lStatus.innerHTML = `Target: <strong>${target}</strong>. Klik <strong>"Langkah Berikutnya ▶"</strong> untuk memeriksa dari indeks 0.`;
+      } else if (lCurrent.found) {
+        lStatus.innerHTML = `<span class="text-emerald-700 font-bold">✓ Ditemukan pada indeks ke-${lCurrent.idx} dalam ${lStepIdx + 1} langkah!</span>`;
+      } else if (lCurrent.done) {
+        lStatus.innerHTML = `<span class="text-rose-700 font-bold">✕ Seluruh ${array.length} elemen sudah diperiksa; angka ${target} tidak ditemukan.</span>`;
+      } else {
+        lStatus.innerHTML = `Langkah ${lStepIdx + 1}: Cek indeks ${lCurrent.idx} (<strong>${lCurrent.val}</strong>) ≠ ${target}. Lanjut ke kanan.`;
+      }
+
+      const bStepIdx = Math.min(step, binaryTrace.length) - 1;
+      const bCurrent = bStepIdx >= 0 ? binaryTrace[bStepIdx] : null;
+      const actualBinarySteps = bCurrent && bCurrent.direction === 'not_found' ? bStepIdx : Math.max(0, bStepIdx + 1);
+      document.getElementById('binaryStepBadge').textContent = `Langkah: ${actualBinarySteps}`;
+
+      document.getElementById('binaryVisualArray').innerHTML = array.map((val, idx) => {
+        let style = 'bg-white border-ice-300 text-slate-800';
+        let tag = `Idx ${idx}`;
+        if (bCurrent) {
+          if (bCurrent.direction === 'not_found') {
+            style = 'bg-ice-100 border-ice-200 text-slate-400';
+            tag = 'Habis';
+          } else if (idx < bCurrent.low || idx > bCurrent.high) {
+            style = 'bg-ice-100 border-ice-200 text-slate-400 opacity-60';
+            tag = 'Dibuang';
+          } else if (idx === bCurrent.mid) {
+            if (bCurrent.found) {
+              style = 'bg-emerald-500 border-emerald-600 text-white scale-105 shadow-md active-step-card';
+              tag = 'Mid ✓';
+            } else {
+              style = 'bg-navy-900 border-navy-700 text-white scale-105 active-step-card';
+              tag = 'Mid';
+            }
+          } else {
+            style = 'bg-ice-200/70 border-navy-700/40 text-navy-900';
+            tag = idx === bCurrent.low ? 'Low' : idx === bCurrent.high ? 'High' : 'Area';
+          }
+        }
+        return `
+          <div class="w-12 sm:w-14 p-2 rounded-xl border-2 text-center transition-all ${style}">
+            <div class="text-[9px] font-bold uppercase">${tag}</div>
+            <div class="text-sm sm:text-base font-extrabold font-mono mt-0.5">${val}</div>
+          </div>
+        `;
+      }).join('');
+
+      const bStatus = document.getElementById('binaryVisualStatus');
+      if (!bCurrent) {
+        bStatus.innerHTML = `Target: <strong>${target}</strong>. Klik <strong>"Langkah Berikutnya ▶"</strong> untuk memeriksa elemen tengah (<em>Mid</em>).`;
+      } else if (bCurrent.found) {
+        bStatus.innerHTML = `<span class="text-emerald-700 font-bold">✓ Ditemukan pada indeks ke-${bCurrent.mid} hanya dalam ${bStepIdx + 1} langkah!</span>`;
+      } else if (bCurrent.direction === 'not_found') {
+        bStatus.innerHTML = `<span class="text-rose-700 font-bold">✕ Area pencarian habis (Low &gt; High); angka ${target} tidak ditemukan.</span>`;
+      } else if (bCurrent.direction === 'right') {
+        bStatus.innerHTML = `Langkah ${bStepIdx + 1}: Mid indeks ${bCurrent.mid} (<strong>${bCurrent.val}</strong>) &lt; ${target}. Buang sisi kiri, geser Low ke ${bCurrent.mid + 1}!`;
+      } else {
+        bStatus.innerHTML = `Langkah ${bStepIdx + 1}: Mid indeks ${bCurrent.mid} (<strong>${bCurrent.val}</strong>) &gt; ${target}. Buang sisi kanan, geser High ke ${bCurrent.mid - 1}!`;
+      }
+    }
+
+    // 9. SIMULASI BAB 3: CUSTOM & SIDE-BY-SIDE MERGE SORT & QUICK SORT
+    const sortSimState = {
+      array: [6, 3, 8, 2, 5],
+      step: 1,
+      mergeStages: [],
+      quickStages: [],
+      autoTimer: null
+    };
+
+    function buildSortStages(arr) {
+      const mid = Math.ceil(arr.length / 2);
+      const leftHalf = arr.slice(0, mid);
+      const rightHalf = arr.slice(mid);
+      const singles = arr.map(x => `[ ${x} ]`);
+      const leftSorted = [...leftHalf].sort((a, b) => a - b);
+      const rightSorted = [...rightHalf].sort((a, b) => a - b);
+      const fullSorted = [...arr].sort((a, b) => a - b);
+
+      sortSimState.mergeStages = [
+        {
+          label: 'Tahap 1 — Data Awal',
+          desc: 'Array awal belum terurut:',
+          boxes: [`[ ${arr.join(', ')} ]`]
+        },
+        {
+          label: 'Tahap 2 — Divide (Bagi Dua)',
+          desc: 'Belah array menjadi bagian kiri dan kanan:',
+          boxes: [`[ ${leftHalf.join(', ')} ]`, `[ ${rightHalf.join(', ')} ]`]
+        },
+        {
+          label: 'Tahap 3 — Divide Elemen Tunggal',
+          desc: 'Pecah hingga tiap bagian tersisa 1 elemen:',
+          boxes: singles
+        },
+        {
+          label: 'Tahap 4 — Conquer & Merge',
+          desc: 'Gabungkan sub-array sambil mengurutkan elemennya:',
+          boxes: [`[ ${leftSorted.join(', ')} ] + [ ${rightSorted.join(', ')} ]`, `Hasil: [ ${fullSorted.join(', ')} ]`]
+        }
+      ];
+
+      const pivot = arr[arr.length - 1];
+      const withoutPivot = arr.slice(0, arr.length - 1);
+      const lessGroup = withoutPivot.filter(x => x <= pivot);
+      const greaterGroup = withoutPivot.filter(x => x > pivot);
+      const lessSorted = [...lessGroup].sort((a, b) => a - b);
+      const greaterSorted = [...greaterGroup].sort((a, b) => a - b);
+
+      sortSimState.quickStages = [
+        {
+          label: 'Tahap 1 — Tentukan Pivot',
+          desc: `Pilih elemen terakhir (${pivot}) sebagai pivot acuan:`,
+          boxes: [`[ ${withoutPivot.join(', ')} ]`, `Pivot: [ ${pivot} ]`]
+        },
+        {
+          label: 'Tahap 2 — Partisi Kiri & Kanan',
+          desc: `Pisahkan angka ≤ ${pivot} ke kiri dan > ${pivot} ke kanan:`,
+          boxes: [
+            `Kiri (≤${pivot}): [ ${lessGroup.length ? lessGroup.join(', ') : '-'} ]`,
+            `Pivot: [ ${pivot} ]`,
+            `Kanan (>${pivot}): [ ${greaterGroup.length ? greaterGroup.join(', ') : '-'} ]`
+          ]
+        },
+        {
+          label: 'Tahap 3 — Urutkan Sub-Kelompok',
+          desc: 'Urutkan masing-masing kelompok hasil partisi:',
+          boxes: [
+            `[ ${lessSorted.length ? lessSorted.join(', ') : '-'} ]`,
+            `Pivot: [ ${pivot} ]`,
+            `[ ${greaterSorted.length ? greaterSorted.join(', ') : '-'} ]`
+          ]
+        },
+        {
+          label: 'Tahap 4 — Gabungkan Hasil Akhir',
+          desc: 'Satukan kelompok kiri, pivot, dan kelompok kanan:',
+          boxes: [`Hasil: [ ${fullSorted.join(', ')} ]`]
+        }
+      ];
+    }
+
+    function applyCustomSortData() {
+      stopSortAutoPlay();
+      const rawStr = document.getElementById('sortCustomArray').value;
+      const nums = rawStr
+        .split(',')
+        .map(s => parseInt(s.trim(), 10))
+        .filter(n => !isNaN(n));
+
+      if (nums.length < 4 || nums.length > 8) {
+        showToast('⚠️', 'Masukkan 4 sampai 8 angka yang dipisahkan koma untuk simulasi Sorting.');
+        return;
+      }
+
+      sortSimState.array = nums;
+      sortSimState.step = 1;
+      buildSortStages(nums);
+      renderBothSortSim();
+    }
+
+    function randomizeSortData() {
+      const len = 5;
+      const arr = [];
+      while (arr.length < len) {
+        const val = Math.floor(Math.random() * 89) + 10;
+        if (!arr.includes(val)) arr.push(val);
+      }
+      document.getElementById('sortCustomArray').value = arr.join(', ');
+      applyCustomSortData();
+    }
+
+    function setSortPreset() {
+      document.getElementById('sortCustomArray').value = '6, 3, 8, 2, 5';
+      applyCustomSortData();
+    }
+
+    function nextSortStep() {
+      if (sortSimState.step < 4) {
+        sortSimState.step++;
+        renderBothSortSim();
+      } else {
+        stopSortAutoPlay();
+      }
+    }
+
+    function prevSortStep() {
+      stopSortAutoPlay();
+      if (sortSimState.step > 1) {
+        sortSimState.step--;
+        renderBothSortSim();
+      }
+    }
+
+    function resetSortSim() {
+      stopSortAutoPlay();
+      sortSimState.step = 1;
+      renderBothSortSim();
+    }
+
+    function toggleSortAutoPlay() {
+      const btn = document.getElementById('sortAutoPlayBtn');
+      if (sortSimState.autoTimer) {
+        stopSortAutoPlay();
+        return;
+      }
+      if (sortSimState.step >= 4) {
+        sortSimState.step = 1;
+        renderBothSortSim();
+      }
+      btn.textContent = '⏸ Jeda Otomatis';
+      btn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition';
+      sortSimState.autoTimer = setInterval(() => {
+        if (sortSimState.step < 4) {
+          nextSortStep();
+        } else {
+          stopSortAutoPlay();
+        }
+      }, 1200);
+    }
+
+    function stopSortAutoPlay() {
+      if (sortSimState.autoTimer) {
+        clearInterval(sortSimState.autoTimer);
+        sortSimState.autoTimer = null;
+      }
+      const btn = document.getElementById('sortAutoPlayBtn');
+      if (btn) {
+        btn.textContent = '⏵ Putar Otomatis';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition';
+      }
+    }
+
+    function renderStageCards(stages, currentStep, accentBorder, boxStyle) {
+      let html = '';
+      for (let i = 0; i < currentStep; i++) {
+        const st = stages[i];
+        const isLast = i === currentStep - 1;
+        html += `
+          <div class="p-3 rounded-xl bg-ice-50 border ${isLast ? accentBorder + ' shadow-xs' : 'border-ice-200 opacity-80'}">
+            <div class="flex flex-col gap-1.5">
+              <div>
+                <span class="text-[11px] font-extrabold text-navy-900">${st.label}</span>
+                <p class="text-[11px] text-slate-600">${st.desc}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${st.boxes.map(b => `<span class="px-2.5 py-1 rounded-lg border font-mono text-[11px] font-bold ${boxStyle}">${b}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderBothSortSim() {
+      const s = sortSimState.step;
+      document.getElementById('sortStepCounter').textContent = s;
+      document.getElementById('sortMaxStepCounter').textContent = 4;
+      document.getElementById('mergeStageBadge').textContent = `Tahap ${s} / 4`;
+      document.getElementById('quickStageBadge').textContent = `Tahap ${s} / 4`;
+
+      document.getElementById('mergeVisualStages').innerHTML = renderStageCards(
+        sortSimState.mergeStages,
+        s,
+        'border-emerald-500 bg-emerald-50/40',
+        'bg-white border-emerald-200 text-emerald-950'
+      );
+
+      document.getElementById('quickVisualStages').innerHTML = renderStageCards(
+        sortSimState.quickStages,
+        s,
+        'border-navy-900 bg-ice-100/60',
+        'bg-white border-ice-300 text-navy-900'
+      );
+    }
+
+    // 10. SIMULASI BAB 4: BIG O METRICS
+    function updateBigOSim() {
+      const n = parseInt(document.getElementById('bigOSlider').value, 10);
+      document.getElementById('bigONValue').textContent = n;
+
+      const o1 = 1;
+      const ologn = Math.round(Math.log2(n));
+      const on = n;
+      const onlogn = Math.round(n * Math.log2(n));
+      const on2 = n * n;
+
+      const items = [
+        { name: 'O(1)', val: o1, color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+        { name: 'O(log n)', val: ologn, color: 'text-sky-700 bg-sky-50 border-sky-200' },
+        { name: 'O(n)', val: on, color: 'text-navy-900 bg-ice-100 border-ice-300' },
+        { name: 'O(n log n)', val: onlogn, color: 'text-amber-700 bg-amber-50 border-amber-200' },
+        { name: 'O(n²)', val: on2, color: 'text-rose-700 bg-rose-50 border-rose-200' }
+      ];
+
+      document.getElementById('bigOMetrics').innerHTML = items.map(it => `
+        <div class="p-2 rounded-xl border ${it.color}">
+          <div class="font-mono font-bold text-[11px]">${it.name}</div>
+          <div class="font-mono font-extrabold text-sm mt-0.5">${it.val}</div>
+          <div class="text-[10px] opacity-80">langkah</div>
+        </div>
+      `).join('');
+    }
+
+    // 11. SIMULASI BAB 5: EKSEKUSI PROGRAM C & SALIN KODE
+    function runCSimulator() {
+      const nilai = [70, 85, 90, 75, 80];
+      const cari = parseInt(document.getElementById('cSimInput').value, 10);
+      const terminal = document.getElementById('cSimTerminal');
+
+      if (isNaN(cari)) {
+        terminal.innerHTML = '<p class="text-rose-400">Masukkan angka bulat yang valid untuk diuji.</p>';
+        return;
+      }
+
+      let traces = [];
+      let foundIdx = -1;
+
+      for (let i = 0; i < nilai.length; i++) {
+        if (nilai[i] === cari) {
+          traces.push(`i=${i} (${nilai[i]} == ${cari}? Benar! break)`);
+          foundIdx = i;
+          break;
+        } else {
+          traces.push(`i=${i} (${nilai[i]} == ${cari}? Salah)`);
+        }
+      }
+
+      const outputLine = foundIdx !== -1
+        ? `<p class="text-emerald-400 font-bold">Output: Data ditemukan pada indeks ke-${foundIdx}</p>`
+        : `<p class="text-rose-400 font-bold">Output: Data tidak ditemukan</p>`;
+
+      terminal.innerHTML = `
+        <p class="text-slate-400">$ ./linear_search</p>
+        <p>Masukkan nilai yang dicari: <span class="text-amber-300">${cari}</span></p>
+        <p class="text-slate-400">[Trace] ${traces.join(' → ')}</p>
+        ${outputLine}
+      `;
+    }
+
+    function copyCCode() {
+      const text = document.getElementById('cCodeBlock').innerText;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      const btn = document.getElementById('copyCBtn');
+      btn.textContent = 'Tersalin ✓';
+      setTimeout(() => { btn.textContent = 'Salin Kode'; }, 1800);
+    }
+
+    // 12. RENDER & PENILAIAN TANTANGAN PER LEVEL (DENGAN WRONG ANSWER TRACKER)
+    function renderLevelChallenge(lvl, shuffle = false) {
+      const container = document.getElementById(`challenge-container-${lvl}`);
+      if (!container) return;
+
+      let questions = [...levelChallenges[lvl]];
+      if (shuffle) {
+        questions.sort(() => Math.random() - 0.5);
+      }
+      activeLevelQuestions[lvl] = questions;
+
+      const nextTarget = lvl < 5 ? `bab${lvl + 1}` : 'asesmen';
+      const nextLabel = lvl < 5 ? `Lanjut ke Level ${lvl + 1} →` : 'Lihat Hasil Akhir 📊';
+      const showNext = learningState.passedLevels.has(lvl) || learningState.teacherMode;
+
+      container.innerHTML = `
+        <div class="glass-panel rounded-3xl border-2 border-ice-300 p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-ice-200">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-extrabold mb-1">
+                <span>🎯 TANTANGAN LEVEL ${lvl}</span>
+                <span>•</span>
+                <span>Syarat Lulus: Minimal 3 / 5 Benar</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-navy-900">Evaluasi Pemahaman Materi Level ${lvl}</h3>
+              <p class="text-xs text-slate-600">Jawab ke-5 soal berikut. Setiap jawaban salah akan otomatis dicatat untuk bahan evaluasi belajarmu.</p>
+            </div>
+            <div id="lvl-score-pill-${lvl}" class="hidden px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="space-y-4" id="lvl-questions-${lvl}">
+            ${questions.map((item, idx) => `
+              <div id="lvl-${lvl}-qcard-${idx}" class="p-4 rounded-2xl bg-white/85 border border-ice-200 transition">
+                <p class="text-sm font-bold text-navy-900 mb-3">${idx + 1}. ${item.q.replace(/^\d+\.\s*/, '')}</p>
+                <div class="space-y-2">
+                  ${item.options.map((opt, oIdx) => `
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border ${learningState.teacherMode && oIdx === item.answer ? 'border-emerald-500 bg-emerald-50/70' : 'border-ice-200'} hover:border-navy-700 cursor-pointer text-xs sm:text-sm text-slate-700 transition">
+                      <span class="flex items-center gap-3">
+                        <input type="radio" name="lvl_${lvl}_q_${idx}" value="${oIdx}" class="w-4 h-4 accent-navy-900" />
+                        <span>${opt}</span>
+                      </span>
+                      ${learningState.teacherMode && oIdx === item.answer ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">Kunci Jawaban Guru ✓</span>' : ''}
+                    </label>
+                  `).join('')}
+                </div>
+                <div id="lvl-${lvl}-exp-${idx}" class="${learningState.teacherMode ? 'mt-3 p-3 rounded-xl bg-ice-100 text-navy-900 text-xs leading-relaxed border border-ice-300' : 'hidden mt-3 p-3.5 rounded-xl text-xs leading-relaxed'}">
+                  ${learningState.teacherMode ? `<strong>Pembahasan Mode Guru:</strong> ${item.remediation}` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div id="lvl-alert-${lvl}" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+
+          <div id="lvl-result-box-${lvl}" class="hidden p-5 rounded-2xl border"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="submitLevelChallenge(${lvl})" class="px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm shadow transition">
+                Kirim Jawaban Tantangan Level ${lvl}
+              </button>
+              <button type="button" onclick="renderLevelChallenge(${lvl}, true)" class="px-4 py-3 rounded-xl bg-white border border-ice-300 hover:bg-ice-100 text-navy-900 font-semibold text-xs sm:text-sm transition">
+                🔄 Ulangi Tantangan
+              </button>
+            </div>
+            <button id="lvl-next-btn-${lvl}" type="button" onclick="navigateTo('${nextTarget}')" class="${showNext ? '' : 'hidden'} px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition">
+              ${nextLabel}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitLevelChallenge(lvl) {
+      const questions = activeLevelQuestions[lvl];
+      const alertBox = document.getElementById(`lvl-alert-${lvl}`);
+      let unanswered = 0;
+
+      questions.forEach((_, idx) => {
+        const picked = document.querySelector(`input[name="lvl_${lvl}_q_${idx}"]:checked`);
+        if (!picked) unanswered++;
+      });
+
+      if (unanswered > 0) {
+        alertBox.textContent = `⚠️ Masih ada ${unanswered} soal yang belum dijawab. Lengkapi kelima soal terlebih dahulu sebelum mengirim!`;
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('animate-shake');
+        setTimeout(() => alertBox.classList.remove('animate-shake'), 400);
+        return;
+      }
+
+      alertBox.classList.add('hidden');
+      let correctCount = 0;
+      let newMistakesThisSubmit = 0;
+      let missedDetails = [];
+
+      questions.forEach((item, idx) => {
+        const pickedVal = parseInt(document.querySelector(`input[name="lvl_${lvl}_q_${idx}"]:checked`).value, 10);
+        const card = document.getElementById(`lvl-${lvl}-qcard-${idx}`);
+        const expBox = document.getElementById(`lvl-${lvl}-exp-${idx}`);
+        expBox.classList.remove('hidden');
+
+        if (pickedVal === item.answer) {
+          correctCount++;
+          recordAnswerOutcome({
+            isCorrect: true,
+            uniqueAttemptKey: `${item.id}_CORRECT`,
+            levelNum: lvl
+          });
+          card.className = 'p-4 rounded-2xl bg-emerald-50/80 border border-emerald-300 transition animate-pop';
+          expBox.className = 'mt-3 p-3.5 rounded-xl bg-emerald-100 text-emerald-950 text-xs leading-relaxed';
+          expBox.innerHTML = `<strong>✓ Jawaban Benar!</strong> ${item.remediation}`;
+        } else {
+          // Catat kesalahan secara konsisten berdasarkan kode soal & pilihan salah yang dipilih
+          const isNewWrong = recordAnswerOutcome({
+            isCorrect: false,
+            uniqueAttemptKey: `${item.id}_OPT_${pickedVal}`,
+            levelNum: lvl
+          });
+          if (isNewWrong) newMistakesThisSubmit++;
+
+          card.className = 'p-4 rounded-2xl bg-rose-50/80 border border-rose-300 transition animate-shake';
+          expBox.className = 'mt-3 p-3.5 rounded-xl bg-rose-100 text-rose-950 text-xs leading-relaxed';
+          expBox.innerHTML = `
+            <p class="font-bold mb-1">✕ Kurang Tepat ${isNewWrong ? '(Tercatat pada Penghitung Kesalahan)' : ''} — Jawaban yang benar: "${item.options[item.answer]}"</p>
+            <p><strong>Penjelasan Konsep:</strong> ${item.remediation}</p>
+          `;
+          missedDetails.push(`Soal ${idx + 1}: ${item.remediation}`);
+        }
+      });
+
+      if (correctCount > learningState.levelBestScores[lvl]) {
+        learningState.levelBestScores[lvl] = correctCount;
+      }
+
+      const pill = document.getElementById(`lvl-score-pill-${lvl}`);
+      pill.classList.remove('hidden');
+      const resultBox = document.getElementById(`lvl-result-box-${lvl}`);
+      resultBox.classList.remove('hidden');
+      const nextBtn = document.getElementById(`lvl-next-btn-${lvl}`);
+
+      if (correctCount >= 3) {
+        const wasAlreadyPassed = learningState.passedLevels.has(lvl);
+        learningState.passedLevels.add(lvl);
+        if (lvl < 5 && learningState.unlockedLevel < lvl + 1) {
+          learningState.unlockedLevel = lvl + 1;
+        }
+
+        pill.textContent = `🏅 SELESAI (${correctCount}/5 Benar)`;
+        pill.className = 'px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
+
+        resultBox.className = 'p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 space-y-2 animate-pop';
+        resultBox.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🏅</span>
+            <h4 class="text-base font-extrabold">Selamat, ${userProfile.name}! Tantangan Level ${lvl} Selesai!</h4>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            Kamu menjawab benar <strong>${correctCount} dari 5 soal</strong>${newMistakesThisSubmit > 0 ? ` dengan <strong>${newMistakesThisSubmit} kesalahan baru</strong> tercatat untuk evaluasi.` : ' tanpa kesalahan baru!'}
+            ${lvl < 5 ? `<strong>Level ${lvl + 1} sekarang sudah terbuka!</strong>` : '<strong>Semua 5 Level telah diselesaikan! Halaman Hasil Akhir sudah terbuka.</strong>'}
+          </p>
+        `;
+
+        nextBtn.classList.remove('hidden');
+        if (!wasAlreadyPassed) {
+          showToast('🏅', lvl < 5 ? `Level ${lvl} Selesai! Level ${lvl + 1} kini terbuka.` : 'Selamat! Seluruh Level Selesai, halaman Hasil Akhir terbuka!');
+        }
+      } else {
+        pill.textContent = `Belum Lulus (${correctCount}/5 Benar • Butuh ≥ 3/5)`;
+        pill.className = 'px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300';
+
+        resultBox.className = 'p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 space-y-3';
+        resultBox.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📘</span>
+            <h4 class="text-base font-extrabold">Belum Mencapai Syarat Minimal (Skor: ${correctCount}/5 — Minimal 3/5 Benar)</h4>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            ${lvl < 5 ? `Level ${lvl + 1} masih terkunci` : 'Halaman Hasil Akhir masih terkunci'} sampai kamu menjawab minimal <strong>3 soal benar</strong>. Pelajari penjelasan di bawah ini, coba kembali simulasi interaktif di atas, lalu klik <strong>"Ulangi Tantangan"</strong>:
+          </p>
+          <div class="p-3.5 rounded-xl bg-white border border-amber-200 space-y-2 text-xs text-slate-700">
+            <p class="font-bold text-amber-900">Ringkasan Konsep yang Perlu Diperkuat:</p>
+            <ul class="list-disc pl-4 space-y-1.5">
+              ${missedDetails.map(d => `<li>${d}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+
+        showToast('⚠️', `Skor ${correctCount}/5. ${newMistakesThisSubmit} kesalahan tercatat. Pelajari pembahasan dan coba ulangi!`);
+      }
+
+      saveProgressToStorage();
+      refreshAllUI();
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // 13. CEKLIS EVALUASI MANDIRI DI HALAMAN HASIL AKHIR
+    function updateRubricScore() {
+      const checked = document.querySelectorAll('.rubric-check:checked').length;
+      document.getElementById('rubricScoreDisplay').textContent = `Kesiapan Kriteria: ${checked} / 5 terpenuhi`;
+    }
+
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    window.addEventListener('DOMContentLoaded', () => {
+      checkSavedSessionOnLoad();
+      runGreedySim();
+      runFiboSim();
+      buildSearchTraces(searchSimState.array, searchSimState.target);
+      renderBothSearchSim();
+      buildSortStages(sortSimState.array);
+      renderBothSortSim();
+      updateBigOSim();
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        renderLevelChallenge(lvl, false);
+      }
+      refreshAllUI('beranda');
+    });
+  </script>
+</body>
+</html>
